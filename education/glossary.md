@@ -18,7 +18,7 @@ A special private key that can change a smart contract's behavior — upgrade it
 An ERC-20 feature where you give a smart contract permission to spend a certain amount of your tokens. You need to do this before minting so the DMF contract can pull USDC from your wallet.
 
 ### Base
-The Ethereum Layer 2 blockchain built by Coinbase (Chain ID: 8453). It's fast, cheap, and where DMF lives. Think of it as Ethereum but with much lower gas fees.
+The Ethereum Layer 2 blockchain built by Coinbase (Chain ID: 8453). It's fast, cheap, and where the Base deployment of DMF lives. Think of it as Ethereum but with much lower gas fees. A separate deployment is on Celo. See [Celo and MiniPay](../overview/celo-and-minipay.md).
 
 ### BaseScan
 The official block explorer for Base. Think of it as a search engine for the blockchain — look up addresses, check balances, read contract data, all in your browser.
@@ -36,7 +36,7 @@ A system where a third party holds and controls your money. DMF is the opposite 
 A web app that talks to smart contracts on a blockchain. The DMF dApp is the friendly interface for minting and redeeming dmfUSD.
 
 ### dmfUSD
-The fully-backed digital token from the DMF protocol. An ERC-20 token on Base, always fully backed by USDC — never a stablecoin with a fixed peg. Backing per token starts at one USDC and grows over time as fees accumulate in the reserve.
+The fully-backed digital token from the DMF protocol. On Base it is an ERC-20 always fully backed by USDC, and it is not a stablecoin with a fixed peg. Backing per token on Base starts at one USDC and grows over time as fees accumulate in the reserve. A separate dmfUSD on Celo is backed by USDT. See [Celo and MiniPay](../overview/celo-and-minipay.md).
 
 ### ERC-20
 The standard way tokens work on Ethereum-compatible blockchains. dmfUSD follows this standard, so it works with wallets, exchanges, and DeFi apps.

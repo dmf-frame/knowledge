@@ -147,7 +147,7 @@ Many common mechanisms in token launches and DeFi create an **appearance of valu
 
 dmfUSD operates on a **full-reserve model**:
 
-- Every dmfUSD is backed by USDC held in an immutable contract.
+- Every Base dmfUSD is backed by USDC held in an immutable contract. The Celo dmfUSD is a separate contract backed by USDT. See [Celo and MiniPay](../../overview/celo-and-minipay.md).
 - Backing grows over time through protocol fee allocation.
 - There is no leverage, no requirement for some users to lose for others to gain, and no reliance on inflationary token issuance for rewards.
 - Users can interact with a system where the core value is directly tied to verifiable reserves rather than market sentiment or incentive structures that depend on dilution or zero-sum dynamics.

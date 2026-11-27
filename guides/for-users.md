@@ -27,7 +27,7 @@ Welcome! Here's how to start using dmfUSD — a fully-backed digital token on Ba
 
 ### Option 2: Your USDC is on another chain
 
-dmfUSD exists on Base only — you cannot buy it directly from another chain. Bring USDC to Base first:
+This page is the Base token. You cannot buy that contract directly from another chain, and the app does not move a balance to the Celo dmfUSD. Bring USDC to Base first:
 
 1. Go to the external Swap & Bridge service: [bridge.blockchainbridge.ai](https://bridge.blockchainbridge.ai/) (dmfam.org/swap-bridge redirects there). It opens and runs on its own site and is not operated by DMF.
 2. Connect a wallet in that service's own widget, pick your source chain and token, and set USDC on Base as the destination.

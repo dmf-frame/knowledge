@@ -8,7 +8,7 @@ order: 3
 
 # dmfUSD vs Traditional Stablecoins
 
-This comparison shows how dmfUSD differs from major stablecoins in terms of backing, transparency, and trust model.
+This comparison shows how the Base dmfUSD differs from major stablecoins in terms of backing, transparency, and trust model. The Celo dmfUSD is a separate vault backed by USDT. See [Celo and MiniPay](../../overview/celo-and-minipay.md).
 
 ## Comparison Table
 
@@ -30,7 +30,7 @@ This comparison shows how dmfUSD differs from major stablecoins in terms of back
 ## Key Differentiators
 
 ### Full-Reserve vs Attested-Reserve
-dmfUSD is always fully backed by USDC held in the contract. You can verify this on-chain at any time by comparing `totalAssets()` (USDC reserves — live balance) to `totalSupply()` (dmfUSD in circulation). USDC and USDT rely on bank attestations that are published monthly or quarterly — there's always a delay between the attestation date and when you can see it.
+The Base dmfUSD is always fully backed by USDC held in the contract. You can verify this on-chain at any time by comparing `totalAssets()` (USDC reserves — live balance) to `totalSupply()` (dmfUSD in circulation). USDC and USDT rely on bank attestations that are published monthly or quarterly — there's always a delay between the attestation date and when you can see it.
 
 ### On-Chain Transparency
 With dmfUSD, anyone can independently verify the backing ratio in real-time on BaseScan. No trust in bank auditors or monthly reports is required. The backing ratio is always >= 100% because the backing share of every fee (0.15% of a transaction) accumulates as excess reserves.

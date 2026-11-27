@@ -8,7 +8,7 @@ order: 1
 
 # Base Network Configuration
 
-dmfUSD is deployed on **Base mainnet only**. There is no testnet deployment of dmfUSD to interact with.
+This page is the Base deployment. The Base dmfUSD contract is on Base mainnet. There is no testnet deployment of that contract to interact with. Celo mainnet holds a separate pair of vaults. See [Celo network configuration](celo-network-config.md) and [Celo contracts](../protocol/celo-contracts.md).
 
 ## Official URLs
 

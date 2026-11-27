@@ -10,6 +10,8 @@ date: 2026-09-29
 
 The **Digital Monetary Framework (DMF)** is a protocol on the Base blockchain that issues **dmfUSD** — a fully-backed, non-custodial digital token whose USDC collateral grows over time. Everything is verifiable on-chain.
 
+The paragraphs below describe the Base deployment. Celo is a separate deployment, with dmfGOLD backed by XAUt0 and dmfUSD backed by USDT. A balance does not move between the chains inside either app. See [Celo and MiniPay](celo-and-minipay.md).
+
 ## So What Exactly is dmfUSD?
 
 dmfUSD is not a stablecoin. It doesn't rely on a peg, an oracle, or any debt mechanism. Instead, every dmfUSD in circulation is backed by USDC locked in a smart contract, and the backing-per-token increases as the protocol collects fees.

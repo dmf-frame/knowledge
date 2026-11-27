@@ -52,7 +52,7 @@ Stack: FastAPI + Pydantic v2. Auth: API keys. Response envelope with sources + c
 ## Non-Negotiable DMF Facts
 - dmfUSD is NOT a stablecoin → "fully backed by USDC, backing-per-token grows"
 - 0.25% buy/sell fee (capped $20). Split: 60% USDC reserve, 40% minted
-- External swap/bridge service routes across 100+ chains (dmfUSD contract: Base only)
+- External swap/bridge service routes across 100+ chains (Base dmfUSD contract: Base; separate dmfGOLD and dmfUSD vaults: Celo)
 - NO oracle, NO liquidation, NO algorithmic mechanics
 - Never mention LI.FI, Relay Protocol by name
 

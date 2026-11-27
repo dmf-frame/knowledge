@@ -56,3 +56,11 @@ https://raw.githubusercontent.com/dmf-frame/knowledge/main/research/dmf-mentor-r
 https://raw.githubusercontent.com/dmf-frame/knowledge/main/research/dmf-scam-detection-rules.md
 https://raw.githubusercontent.com/dmf-frame/knowledge/main/research/scam-detection-digest.md
 https://raw.githubusercontent.com/dmf-frame/knowledge/main/research/social-monitoring-digest.md
+https://raw.githubusercontent.com/dmf-frame/knowledge/main/overview/celo-and-minipay.md
+https://raw.githubusercontent.com/dmf-frame/knowledge/main/reference/celo-network-config.md
+https://raw.githubusercontent.com/dmf-frame/knowledge/main/protocol/celo-contracts.md
+https://raw.githubusercontent.com/dmf-frame/knowledge/main/protocol/celo-invariants.md
+https://raw.githubusercontent.com/dmf-frame/knowledge/main/education/celo-how-to-use-minipay.md
+https://raw.githubusercontent.com/dmf-frame/knowledge/main/education/celo-understanding-fees.md
+https://raw.githubusercontent.com/dmf-frame/knowledge/main/education/celo-verifying-backing.md
+https://raw.githubusercontent.com/dmf-frame/knowledge/main/guides/for-developers-celo.md

@@ -8,7 +8,7 @@ order: 2
 
 # For Developers
 
-This guide covers current public dmfUSD integration. dmfUSD is a Base-native ERC-20 with an ERC-4626-style **read-only** quote surface (`asset`, `totalAssets`, `convertTo*`, `preview*`, `max*`). Public integrations should use the direct `buy()` and `refund()` flows; `previewFees(principal)` returns the dev and backing fee split for any amount.
+This guide covers current public dmfUSD integration on Base. Celo is a separate deployment. See [For Developers on Celo](for-developers-celo.md). dmfUSD is a Base-native ERC-20 with an ERC-4626-style **read-only** quote surface (`asset`, `totalAssets`, `convertTo*`, `preview*`, `max*`). Public integrations should use the direct `buy()` and `refund()` flows; `previewFees(principal)` returns the dev and backing fee split for any amount.
 
 ## Core Facts
 

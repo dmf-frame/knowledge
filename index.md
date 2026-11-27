@@ -21,6 +21,7 @@ Complete listing of every file in the Knowledge Base, sorted by section.
 | `/overview/key-concepts.md` | Key Concepts | Mint, redeem, full USDC backing, on-chain reserves, immutability | both |
 | `/overview/architecture.md` | System Architecture | Smart contracts on Base, USDC integration, reserves | both |
 | `/overview/roadmap.md` | Development Roadmap | Current state, upcoming features, long-term vision | both |
+| `/overview/celo-and-minipay.md` | Celo and MiniPay | Celo vaults for dmfGOLD and dmfUSD, the zap, and the MiniPay app | both |
 
 ## Section: Education
 
@@ -30,6 +31,9 @@ Complete listing of every file in the Knowledge Base, sorted by section.
 | `/education/how-to-verify-backing.md` | How to Verify Backing | On-chain verification of full USDC reserves via BaseScan | human |
 | `/education/understanding-fees.md` | Understanding Fees | Buy and refund fee model explained in simple terms | human |
 | `/education/glossary.md` | Glossary | 20+ DMF terms and definitions | both |
+| `/education/celo-how-to-use-minipay.md` | How to Use DMF in MiniPay | Opening the MiniPay app, buying and redeeming, Growth and Settings | human |
+| `/education/celo-understanding-fees.md` | Celo Fees | 0.25% mint and redeem fee, absolute cap, and the dust band | human |
+| `/education/celo-verifying-backing.md` | How to Verify Celo Backing | Read a Celo vault's reserve balance and share supply on an explorer | human |
 
 ## Section: Guides
 
@@ -39,6 +43,7 @@ Complete listing of every file in the Knowledge Base, sorted by section.
 | `/guides/for-users.md` | For Users | End-user buy, refund, and backing checks | human |
 | `/guides/for-developers.md` | For Developers | Direct `buy()` / `refund()` integration | both |
 | `/guides/deployment.md` | Deployment Guide | Local verification and post-deployment checks | both |
+| `/guides/for-developers-celo.md` | For Developers on Celo | Chain, addresses, decimals, buy and refund, and the zap floor | both |
 
 ## Section: Protocol
 
@@ -48,6 +53,8 @@ Complete listing of every file in the Knowledge Base, sorted by section.
 | `/protocol/smart-contracts.md` | Smart Contract Architecture | dmfUSD contract surface and access control | both |
 | `/protocol/fee-mechanism.md` | Fee Mechanism | 0.25% buy/refund fee, cap, and split | both |
 | `/protocol/invariants.md` | Protocol Invariants | Properties the contract must always satisfy | both |
+| `/protocol/celo-contracts.md` | Celo Contracts | Celo vaults and DmfZap, fees, owner powers, and measured verification | both |
+| `/protocol/celo-invariants.md` | Celo Vault Invariants | Celo backing, redeem, price, and zap properties, proof or test | both |
 
 ## Section: Security
 
@@ -66,6 +73,7 @@ Complete listing of every file in the Knowledge Base, sorted by section.
 | Path | Title | Description | Audience |
 |---|---|---|---|
 | `/reference/chain-config.md` | Base Network Configuration | Official URLs and Base network details | both |
+| `/reference/celo-network-config.md` | Celo Network Configuration | Celo chain ID, RPC, explorers, and the two reserve tokens | both |
 | `/reference/comparison/backed-token-models.md` | Backed Token Models | How backed-token models compare | both |
 | `/reference/comparison/vs-traditional-stablecoins.md` | dmfUSD vs Traditional Stablecoins | Backing, transparency, and trust model | both |
 | `/reference/comparison/common-defi-mechanics-and-risks.md` | Common DeFi Mechanics and Structural Risks | Educational DeFi mechanism and risk notes | both |

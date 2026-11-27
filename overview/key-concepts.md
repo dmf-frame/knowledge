@@ -18,7 +18,7 @@ Refunding is the reverse: you send dmfUSD back to the contract via `refund(token
 
 ## USDC Backing (Always at Least 1:1, Growing Over Time)
 
-Every dmfUSD in existence is backed by USDC held in the contract's reserve. The backing ratio starts at 1.0 at launch and increases over time as protocol fees accumulate — 60% of every buy/sell fee stays in the contract as additional USDC collateral, and a share of the external BlockchainBridge swap and bridge service's fee income is also donated to the reserve.
+Every Base dmfUSD is backed by USDC held in that contract's reserve. The Celo dmfUSD is a separate contract backed by USDT. See [Celo and MiniPay](celo-and-minipay.md). The backing ratio starts at 1.0 at launch and increases over time as protocol fees accumulate — 60% of every buy/sell fee stays in the contract as additional USDC collateral, and a share of the external BlockchainBridge swap and bridge service's fee income is also donated to the reserve.
 
 This isn't a marketing slogan — it's an invariant enforced by the smart contract. The total USDC balance must always equal or exceed the total dmfUSD supply. This rule prevents any possibility of undercollateralization. The protocol was deliberately designed without leverage, lending, or yield-generating schemes that could weaken this ratio.
 

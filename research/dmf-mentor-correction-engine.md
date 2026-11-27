@@ -150,7 +150,7 @@ Many pieces of technical misinformation directly enable scams. The Correction En
 | "dmfUSD has liquidation mechanics"                        | There are no liquidations. Holders can always redeem directly for USDC.         | High     | Prevents fear-based scams |
 | "dmfUSD maintains a strict 1:1 peg at all times"          | Backing starts at 1:1 but grows over time as fees are allocated to the vault.   | Medium   | Important for accurate expectations |
 | "You need to migrate/upgrade your dmfUSD to a new contract" | No migration is required or exists. The current contract is immutable.         | Critical | Frequently used in drain scams |
-| "dmfUSD is available on 70+ chains"                       | dmfUSD is deployed on Base Mainnet only.                                        | Medium   | Limits cross-chain scam vectors |
+| "dmfUSD is available on 70+ chains"                       | Base dmfUSD is on Base. Separate dmfGOLD and dmfUSD vaults are on Celo. Not 70+ chains. | Medium   | Limits cross-chain scam vectors |
 | "DMF uses [specific bridge provider] for swaps"           | Do not name external providers. Focus on on-chain mechanics only.               | Low      | Branding / dependency risk |
 | "dmfUSD can be frozen or seized by admins"                | The protocol has no admin keys capable of freezing or seizing user funds.       | High     | Reinforces immutability |
 

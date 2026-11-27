@@ -2,7 +2,11 @@
 
 ## Digital Monetary Framework — Fully-Backed Digital Currency
 
-Welcome to the official Knowledge Base (KB) for the **Digital Monetary Framework (DMF)**, a protocol on the Base blockchain that issues **dmfUSD** — a fully-backed, non-custodial digital token. Every dmfUSD in circulation is fully backed by USDC held transparently in an immutable smart contract — with no peg, no debt, and backing that grows over time as protocol fees accumulate. No lending, no leverage, no admin mint, freeze, or pause — the only remaining owner power is setting the two operations-fee recipients.
+Welcome to the official Knowledge Base (KB) for the **Digital Monetary Framework (DMF)**. DMF is deployed on Base and on Celo. The deployments are separate, the reserves are separate, and a balance does not move between them inside either app.
+
+On Base, DMF issues **dmfUSD**, a fully-backed, non-custodial digital token. Every Base dmfUSD in circulation is fully backed by USDC held transparently in an immutable smart contract, with no peg, no debt, and backing that grows over time as protocol fees accumulate. No lending, no leverage, no admin mint, freeze, or pause. On the Base contract the only remaining owner power is setting the two operations-fee recipients.
+
+On Celo, DMF issues **dmfGOLD** (backed by XAUt0) and a separate **dmfUSD** (backed by USDT). See [Celo and MiniPay](overview/celo-and-minipay.md).
 
 This KB is the authoritative reference for understanding how DMF works, how to use it, and how to verify its integrity.
 

@@ -28,7 +28,7 @@ The rule: the USDC balance must be greater than or equal to the dmfUSD total sup
 First, grab the official DMF contract address from a trusted source — the DMF website, this Knowledge Base, or the team's official channels. You'll also need the USDC address on Base.
 
 Here's what you're looking for:
-- **DMF Contract**: `0x3a6f90b8517ff16b7a8c368f05f38bb03afd4aa7` (Base mainnet — the only dmfUSD deployment; [view on BaseScan](https://basescan.org/address/0x3a6f90b8517ff16b7a8c368f05f38bb03afd4aa7))
+- **DMF Contract**: `0x3a6f90b8517ff16b7a8c368f05f38bb03afd4aa7` (Base mainnet. This page checks this contract. A separate dmfUSD vault is on Celo. [view on BaseScan](https://basescan.org/address/0x3a6f90b8517ff16b7a8c368f05f38bb03afd4aa7))
 - **USDC on Base**: `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913` (Circle's official USDC)
 
 ### Step 2: Check How Many dmfUSD Tokens Exist

@@ -114,7 +114,7 @@ Every response includes:
 
 ## Ground Truth (Never Contradict)
 
-- **dmfUSD** is a full-reserve token backed by USDC held in an immutable contract — at least 1:1, with backing per token **growing** over time as protocol fees are allocated to the reserve. It is NOT a stablecoin; there is no fixed peg.
+- **dmfUSD** on Base is a full-reserve token backed by USDC held in an immutable contract — at least 1:1, with backing per token **growing** over time as protocol fees are allocated to the reserve. It is NOT a stablecoin; there is no fixed peg. Celo is a separate deployment: dmfGOLD backed by XAUt0, and a separate dmfUSD backed by USDT. See [Celo and MiniPay](../overview/celo-and-minipay.md).
 - There are **no oracles**, **no liquidation mechanics**, and **no algorithmic supply adjustments**.
 - The protocol is immutable. No admin keys can seize or freeze user funds.
 - **Official contracts & domains:**

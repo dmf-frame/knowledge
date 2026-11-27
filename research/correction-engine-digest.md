@@ -61,7 +61,7 @@ Exact-match + normalized phrases (case-insensitive, lemmatized):
 - "dmfUSD has liquidation" / "liquidation" / "liquidate"
 - "dmfUSD is 1:1 pegged" / "pegged" / "maintains peg" (note: it is >=1:1 redeemable, but not peg mechanism)
 - "DMF uses LI.FI" / "lifi" / "LI.FI" (DMF uses its own cross-chain swap feature, not specified as LI.FI)
-- "73 chains supported" / "73 chains" / "68 chains" (actual: the external swap and bridge service routes across 100+ chains; the dmfUSD contract itself exists on Base Mainnet only)
+- "73 chains supported" / "73 chains" / "68 chains" (actual: the external swap and bridge service routes across 100+ chains; native DMF contracts are the Base dmfUSD and the separate Celo vaults, not one contract on every chain)
 
 Additional from docs:
 - "dmfUSD relies on peg mechanism"

@@ -18,7 +18,7 @@ Short answer: we've put it through the wringer. Long answer: the contract has pa
 
 ## 3. How do I buy dmfUSD?
 
-Approve the contract to spend your USDC (one-time approval), then call `buy(usdcAmount)`. On dmfam.org the buy/sell card does the same thing through a wallet connection, with a preview before you confirm. If your USDC is on another chain, bridge it to Base first with the external Swap & Bridge service (BlockchainBridge, https://bridge.blockchainbridge.ai/) — it routes across 100+ chains and lists curated tokens only (stablecoins, blue-chip and utility-grade assets, no meme coins). dmfUSD itself exists on Base only.
+Approve the contract to spend your USDC (one-time approval), then call `buy(usdcAmount)`. On dmfam.org the buy/sell card does the same thing through a wallet connection, with a preview before you confirm. If your USDC is on another chain, bridge it to Base first with the external Swap & Bridge service (BlockchainBridge, https://bridge.blockchainbridge.ai/) — it routes across 100+ chains and lists curated tokens only (stablecoins, blue-chip and utility-grade assets, no meme coins). The Base dmfUSD contract exists only on Base. A separate dmfUSD vault on Celo is backed by USDT, and a balance does not move between the two inside either app. See [Celo and MiniPay](../overview/celo-and-minipay.md).
 
 ## 4. What are the fees?
 
@@ -30,7 +30,7 @@ There has been no traditional manual audit by an external audit firm — verific
 
 ## 6. Can I lose money?
 
-dmfUSD is backed by USDC, and the backing cushion grows over time through fee accumulation: because every buy and every refund leaves part of the fee in the contract as extra USDC, reserves stay at or above supply in USDC terms. That backing is denominated in USDC, not USD — dmfUSD has no fixed USD peg, so if USDC loses its dollar peg, the USD value of dmfUSD would move with it. The real risks are: USDC losing its peg, a smart contract vulnerability (extremely unlikely given the testing), or Base going down.
+The Base dmfUSD is backed by USDC, and the backing cushion grows over time through fee accumulation: because every buy and every refund leaves part of the fee in the contract as extra USDC, reserves stay at or above supply in USDC terms. That backing is denominated in USDC, not USD — dmfUSD has no fixed USD peg, so if USDC loses its dollar peg, the USD value of dmfUSD would move with it. The real risks are: USDC losing its peg, a smart contract vulnerability (extremely unlikely given the testing), or Base going down.
 
 ## 7. How do I verify the backing?
 
@@ -42,7 +42,7 @@ Yes. dmfUSD is a standard ERC-20 token (6 decimals, matching USDC), so any DeFi 
 
 ## 9. How does cross-chain work?
 
-dmfUSD lives on Base only — it is never bridged or wrapped, so no bridged or wrapped dmfUSD exists on any other chain. To acquire it from another chain, bridge your USDC to Base with the external Swap & Bridge service (BlockchainBridge, https://bridge.blockchainbridge.ai/), then buy dmfUSD with that USDC on Base. To leave Base, refund dmfUSD to USDC on Base first, then bridge that USDC to your destination chain with the same service.
+The Base dmfUSD contract is not bridged or wrapped. A balance in it does not move to the Celo vault inside the app. To acquire the Base token from another chain, bridge your USDC to Base with the external Swap & Bridge service (BlockchainBridge, https://bridge.blockchainbridge.ai/), then buy dmfUSD with that USDC on Base. To leave Base, refund dmfUSD to USDC on Base first, then bridge that USDC to your destination chain with the same service.
 
 ## 10. Is dmfUSD permissionless?
 
@@ -58,7 +58,7 @@ Nope. There's no admin mint function at all. The normal public way to create dmf
 
 ## 13. What chains are supported?
 
-dmfUSD is native to Base mainnet (chain ID 8453) — that is its only deployment, and there is no testnet version to interact with. The external BlockchainBridge swap and bridge service routes transactions across 100+ chains, but those are routes, not dmfUSD deployments.
+The Base dmfUSD contract is native to Base mainnet (chain ID 8453), and there is no Base testnet version to interact with. Separate vaults, dmfGOLD and dmfUSD, are deployed on Celo mainnet. See [Celo and MiniPay](../overview/celo-and-minipay.md). The external BlockchainBridge swap and bridge service routes transactions across 100+ chains, but those are routes, not dmfUSD deployments.
 
 ## 14. How do I add dmfUSD to my wallet?
 

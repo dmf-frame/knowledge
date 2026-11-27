@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "updated": "2026-09-29",
+  "updated": "2026-11-27",
   "claims": [
     {
       "id": "wc-001",
@@ -92,7 +92,7 @@
         "dmfUSD deployed on Ethereum mainnet",
         "dmfUSD on all chains"
       ],
-      "correct_fact": "dmfUSD is deployed on Base Mainnet only. Cross-chain access is via swap/bridge routes — the token contract itself is on Base.",
+      "correct_fact": "There are two separate deployments. Base mainnet has one dmfUSD contract, backed by USDC. Celo mainnet has its own dmfUSD vault, backed by USDT, and a dmfGOLD vault, backed by XAUt0. Neither app moves a balance from one chain to the other. A claim that dmfUSD is on every chain, or on Ethereum mainnet, is false.",
       "severity": "medium",
       "scam_risk": true,
       "sources": [
@@ -138,7 +138,7 @@
         "stablecoin called dmfUSD",
         "dmfUSD stablecoin"
       ],
-      "correct_fact": "dmfUSD is NOT a stablecoin. It is fully backed by USDC with backing-per-token that grows as fees accumulate.",
+      "correct_fact": "On Base, dmfUSD is fully backed by USDC, and backing-per-token grows as fees accumulate. It is not a stablecoin. The Celo dmfUSD is a different contract, fully backed by USDT. dmfGOLD is backed by XAUt0.",
       "severity": "high",
       "scam_risk": false,
       "sources": [
@@ -234,7 +234,7 @@
         "dmfUSD native on 72 chains",
         "dmfUSD exists on Arbitrum natively"
       ],
-      "correct_fact": "100+ chains refers to swap/bridge route coverage on the external BlockchainBridge service — not native dmfUSD contract deployments. The token contract is on Base Mainnet.",
+      "correct_fact": "100+ chains refers to swap/bridge route coverage on the external BlockchainBridge service, not to a native deployment on each of those chains. Native DMF contracts are the Base dmfUSD and the Celo vaults (dmfGOLD and dmfUSD). Those are separate addresses.",
       "severity": "medium",
       "scam_risk": true,
       "sources": [
@@ -343,7 +343,7 @@
         "single chain only no bridge",
         "no cross-chain support"
       ],
-      "correct_fact": "Swap and bridge routes cover 100+ chains via the external BlockchainBridge service. The dmfUSD token contract itself is on Base Mainnet.",
+      "correct_fact": "Swap and bridge routes cover 100+ chains via the external BlockchainBridge service. The Base dmfUSD contract is on Base. Separate DMF vaults (dmfGOLD and dmfUSD) are on Celo. A balance does not move between those contracts inside either app.",
       "severity": "low",
       "scam_risk": false,
       "sources": [
@@ -469,6 +469,68 @@
       ],
       "explanation": "The deployed dmfUSD contract has no privileged, route-only or router-gated entrypoint and no configured-caller allowlist. Its whole state-changing surface is buy(), refund() and refundTo() - callable by anyone, nonReentrant - plus the owner-only setDevFeeRecipients(), which only sets the two fee-recipient addresses and their split and cannot move USDC. buy() pulls USDC straight from the caller via safeTransferFrom; no route address is trusted anywhere in the contract.",
       "severity": "medium"
+    },
+    {
+      "id": "wc-032",
+      "patterns": [
+        "Celo vaults are audited",
+        "dmfGOLD is audited",
+        "Celo dmfUSD audit passed",
+        "MiniPay vault is audited",
+        "the Celo contracts are audited"
+      ],
+      "explanation": "The Celo contracts are self-verified to this standard; independent review in progress. Do not describe that work as a third-party review that has already passed.",
+      "severity": "high"
+    },
+    {
+      "id": "wc-033",
+      "patterns": [
+        "Celo vaults are algorithmic",
+        "dmfGOLD is an algorithmic stablecoin",
+        "Celo dmfUSD is algorithmic",
+        "algorithmic gold vault",
+        "the MiniPay vault is algorithmic"
+      ],
+      "explanation": "Each Celo vault holds its own reserve token for the shares it has issued. dmfGOLD is backed by XAUt0. The Celo dmfUSD is backed by USDT. No algorithm sets the supply. Describe what backs them.",
+      "severity": "high"
+    },
+    {
+      "id": "wc-034",
+      "patterns": [
+        "move dmfUSD from Base to Celo in the app",
+        "bridge your dmfUSD balance to Celo inside the app",
+        "the MiniPay app bridges Base and Celo",
+        "transfer a balance from Base to Celo in DMF",
+        "move your balance between Base and Celo inside the app"
+      ],
+      "explanation": "Base and Celo are separate deployments with separate reserves. Neither app moves a balance from one chain to the other.",
+      "severity": "high"
+    },
+    {
+      "id": "wc-035",
+      "patterns": [
+        "dmfGOLD is backed by USDT",
+        "the gold vault is backed by USDT",
+        "Celo dmfUSD is backed by gold",
+        "the dollar vault is backed by XAUt0",
+        "dmfGOLD is backed by USDC",
+        "the Celo dollar vault is backed by gold"
+      ],
+      "explanation": "On Celo, dmfGOLD is backed by XAUt0 and dmfUSD is backed by USDT. One vault's reserve does not back the other. The Base dmfUSD is a different contract, backed by USDC.",
+      "severity": "high"
+    },
+    {
+      "id": "wc-036",
+      "patterns": [
+        "the Celo owner can mint",
+        "the Celo owner can pause",
+        "the Celo owner can freeze balances",
+        "admins can freeze dmfGOLD",
+        "the team can mint Celo shares",
+        "the Celo owner can freeze redemptions"
+      ],
+      "explanation": "The Celo owner cannot mint shares out of nothing, pause the vault, or freeze a balance. There is no fee-rate setter and no upgrade. The owner can curate zap venues and transfer ownership. On the vault the owner can also set the address that receives commission shares. That call does not move the reserve and does not change the fee.",
+      "severity": "high"
     }
   ]
 }

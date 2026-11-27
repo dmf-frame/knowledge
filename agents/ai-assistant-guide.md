@@ -25,9 +25,9 @@ if (typeof document !== 'undefined' && document.modelContext?.registerTool) {
 
 ## Protocol Understanding
 
-DMF is the Digital Monetary Framework on Base. The current user-facing asset is dmfUSD.
+DMF is the Digital Monetary Framework on Base. The current user-facing asset on Base is dmfUSD.
 
-dmfUSD is a fully backed digital token. It is backed by USDC held in the dmfUSD contract. The backing-per-token can grow over time as fees accumulate.
+dmfUSD on Base is a fully backed digital token. It is backed by USDC held in the dmfUSD contract. The backing-per-token can grow over time as fees accumulate. A separate deployment on Celo issues dmfGOLD, backed by XAUt0, and its own dmfUSD, backed by USDT. A balance does not move between the chains inside either app. See [Celo and MiniPay](../overview/celo-and-minipay.md).
 
 dmfUSD is not a stablecoin. Do not describe it as a peg, debt, oracle, collateral-ratio, or liquidation system.
 
