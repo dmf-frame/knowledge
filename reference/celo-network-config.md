@@ -29,7 +29,10 @@ Celoscan and Blockscout both index this chain. There is no second Celo hidden be
 | **XAUt0** | `0xaf37E8B6C9ED7f6318979f56Fc287d76c30847ff` | 6 | dmfGOLD |
 | **USDT** | `0x48065fbBE25f71C9282ddf5e1cD6D6A887483D5e` | 6 | dmfUSD (Celo) |
 
-<!-- TODO(verify): the task fact sheet says XAUt0 has 8 decimals. On 2026-11-27, decimals() on 0xaf37E8B6C9ED7f6318979f56Fc287d76c30847ff via https://forno.celo.org returned 6. USDT at 0x48065fbBE25f71C9282ddf5e1cD6D6A887483D5e also returned 6. The vault constructor reverts unless the reserve reports 6. The published gold fee cap of 0.005 XAUt0 equals 5,000 raw units only at 6 decimals, and the live gold feeCap() is 5000. -->
+**Fee caps (read from the contracts on 2026-12-01):** dmfGOLD `feeCap()` = 5,000 = 0.005 XAUt0; dmfUSD
+`feeCap()` = 20,000,000 = 20 USDT. Both reserves report 6 decimals, which is what makes 5,000 equal to
+0.005 XAUt0 — an early fact sheet claimed 8 decimals and was wrong; the vault constructor reverts unless the
+reserve reports 6.
 
 Both share tokens, dmfGOLD and the Celo dmfUSD, also use 6 decimals. Do not assume 18. Do not scale this XAUt0 balance by 10^8.
 

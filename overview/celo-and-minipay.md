@@ -12,7 +12,7 @@ DMF on Celo is a second deployment. It is not the Base dmfUSD contract, and it d
 
 On Base, dmfUSD is backed by USDC. On Celo there are two vaults. dmfGOLD is backed by XAUt0 (tokenised gold). dmfUSD is backed by USDT. Each vault holds its own reserve token in full. One vault's reserve does not back the other.
 
-The web app is the DMF MiniPay app, at [https://app.dmfam.org](https://app.dmfam.org). It runs inside MiniPay. The live version recorded here is 2.0.32, deployed 2026-11-27.
+The web app is the DMF MiniPay app, at [https://app.dmfam.org](https://app.dmfam.org). It is built to run inside MiniPay. **The MiniPay listing is still pending:** DMF does not appear in the MiniPay directory yet, so dmfam.org shows the Celo route as *Coming soon* and does not link to it. Approving the listing changes that one surface and nothing else. This page deliberately records no app version — it changes every release.
 
 Status of the Celo contracts: self-verified to this standard; independent review in progress. The measured checks are on the [Celo contracts](../protocol/celo-contracts.md) page.
 

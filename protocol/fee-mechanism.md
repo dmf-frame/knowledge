@@ -10,6 +10,18 @@ order: 3
 
 DMF uses a deterministic fee model designed to keep accounting simple and strengthen backing over time.
 
+## Fee caps by deployment
+
+The 0.25% rate is the same everywhere. The cap is expressed in each deployment's own reserve units, so it is a
+different number on each chain. Never state "$20" without saying which deployment it belongs to.
+
+| Deployment | Reserve | Cap | Contract read (2026-12-01) |
+|---|---|---|---|
+| Base dmfUSD | USDC | 20 USDC | `MAX_VARIABLE_FEE_USDC()` = 20,000,000 at 6 decimals |
+| Celo dmfUSD | USDT | 20 USDT | `feeCap()` = 20,000,000 at 6 decimals |
+| Celo dmfGOLD | XAUt0 | 0.005 XAUt0 | `feeCap()` = 5,000 at 6 decimals |
+
+
 ## Variable Fee (Protocol Fee)
 
 Applied to both buy (mint) and refund (burn) operations on Base.

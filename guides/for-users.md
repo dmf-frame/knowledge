@@ -46,6 +46,7 @@ The service routes across 100+ chains and lists curated tokens only — stableco
 ## Fees at a Glance
 
 - **Buy/Sell fee**: 0.25% of the transaction, capped at $20 per transaction — the split is 0.15% retained as USDC backing, 0.10% minted as dmfUSD for operations.
+- **Fee caps by chain** (read from the contracts on 2026-12-01): Base dmfUSD $20 · Celo dmfUSD 20 USDT · Celo dmfGOLD 0.005 XAUt0.
 - **Transfers**: 0% — sending dmfUSD to another wallet is free.
 - **No hidden fees**: every fee is on-chain and verifiable. What you see is what you get.
 

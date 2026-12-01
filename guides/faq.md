@@ -22,7 +22,7 @@ Approve the contract to spend your USDC (one-time approval), then call `buy(usdc
 
 ## 4. What are the fees?
 
-A 0.25% fee (25 basis points) applies to both buying and selling dmfUSD, capped at $20 per transaction. Of that, 60% (0.15%) stays in the contract as additional USDC backing — this is what makes the backing-per-token grow over time. The remaining 40% (0.10%) is minted as dmfUSD for operational costs. Swap and bridge runs on BlockchainBridge (https://bridge.blockchainbridge.ai/), an external service that is not operated by DMF. A share of its swap and bridge fee income is donated to the dmfUSD contract as USDC, which raises backing-per-token. That donation rate is set by BlockchainBridge and is not published.
+A 0.25% fee (25 basis points) applies to both buying and selling dmfUSD, capped at $20 per transaction. Of that, 60% (0.15%) stays in the contract as additional USDC backing — this is what makes the backing-per-token grow over time. The remaining 40% (0.10%) is minted as dmfUSD for operational costs. Swap and bridge runs on BlockchainBridge (https://bridge.blockchainbridge.ai/), an external service that is not operated by DMF. A share of its swap and bridge fee income is donated to the dmfUSD contract as USDC, which raises backing-per-token. That donation rate is set by BlockchainBridge and is not published. The cap is per deployment, not one global number: Base dmfUSD is capped at $20 (20 USDC), Celo dmfUSD at 20 USDT, and Celo dmfGOLD at 0.005 XAUt0. All three caps were read from the contracts on 2026-12-01.
 
 ## 5. Is dmfUSD audited?
 

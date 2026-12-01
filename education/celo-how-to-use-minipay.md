@@ -8,7 +8,7 @@ date: 2026-11-27
 
 # How to Use DMF in MiniPay
 
-The DMF MiniPay app is at [https://app.dmfam.org](https://app.dmfam.org). You open it inside MiniPay. MiniPay is Opera's wallet, and it is also the browser MiniPay uses for small apps. The live version recorded here is 2.0.32, deployed on 2026-11-27.
+The DMF MiniPay app is at [https://app.dmfam.org](https://app.dmfam.org). You open it inside MiniPay. MiniPay is Opera's wallet, and it is also the browser MiniPay uses for small apps. The MiniPay listing is still pending, so DMF does not appear in the MiniPay directory yet, and dmfam.org shows the Celo route as *Coming soon* until it does.
 
 People using MiniPay are usually on a phone. Many of them are new to crypto. They think in a dollar balance or a gold balance, not in the name of a chain. This page uses the chain name only where you need it to confirm you are looking at the right contracts.
 
