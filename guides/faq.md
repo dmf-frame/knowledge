@@ -56,6 +56,10 @@ It's the total USDC reserves divided by the total dmfUSD supply. Because the bac
 
 Nope. There's no admin mint function at all. The normal public way to create dmfUSD is through `buy()`. This is a structural invariant verified by Certora — it's mathematically guaranteed.
 
+## 13. Can I use DMF in MiniPay today?
+
+Not through MiniPay yet. The application is pending and DMF is not in the MiniPay directory, so there is nothing to find inside the wallet and dmfam.org shows the Celo route as *Coming soon*. The app itself is live at [https://app.dmfam.org](https://app.dmfam.org) and runs inside MiniPay once the listing is approved. Nothing else about the Celo deployment changes when it is: the contracts, the fees and the backing are already live and verifiable.
+
 ## 13. What chains are supported?
 
 The Base dmfUSD contract is native to Base mainnet (chain ID 8453), and there is no Base testnet version to interact with. Separate vaults, dmfGOLD and dmfUSD, are deployed on Celo mainnet. See [Celo and MiniPay](../overview/celo-and-minipay.md). The external BlockchainBridge swap and bridge service routes transactions across 100+ chains, but those are routes, not dmfUSD deployments.
