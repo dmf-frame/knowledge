@@ -1,6 +1,6 @@
 ---
 title: Smart Contract Architecture
-description: Single-contract design of dmfUSD: ERC-20 core, read-only quote surface, and access control.
+description: "Single-contract design of dmfUSD: ERC-20 core, read-only quote surface, and access control."
 audience: both
 section: protocol
 order: 2

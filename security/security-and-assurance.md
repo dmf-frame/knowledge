@@ -1,6 +1,6 @@
 ---
 title: Security and Assurance
-description: The DMF verification stack: economic security, test coverage layers, validations, test profiles and the Celo verification record.
+description: "The DMF verification stack: economic security, test coverage layers, validations, test profiles and the Celo verification record."
 audience: both
 section: security
 order: 1

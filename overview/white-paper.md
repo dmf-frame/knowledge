@@ -1,6 +1,6 @@
 ---
 title: White Paper
-description: The DMF white paper: how dmfUSD works, the fee split, backing and reserves, contract architecture, minimums and Celo deployment.
+description: "The DMF white paper: how dmfUSD works, the fee split, backing and reserves, contract architecture, minimums and Celo deployment."
 audience: both
 section: overview
 order: 7

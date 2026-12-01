@@ -1,6 +1,6 @@
 ---
 title: Fee Mechanism
-description: Deterministic 0.25% (capped at $20) buy and refund fee: formula, split, and worked examples.
+description: "Deterministic 0.25% (capped at $20) buy and refund fee: formula, split, and worked examples."
 audience: both
 section: protocol
 order: 3

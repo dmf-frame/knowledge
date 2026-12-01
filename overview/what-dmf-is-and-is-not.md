@@ -1,8 +1,10 @@
 ---
 title: What DMF is, and what it is not
 description: DMF is a reserve vault and an interface to that vault. It does not lend, borrow, or pool liquidity. Each statement here can be checked against the deployed code.
-tags: [overview, positioning, vault]
-updated: 2026-12-01
+audience: both
+section: overview
+order: 8
+date: 2026-12-01
 ---
 
 # What DMF is, and what it is not

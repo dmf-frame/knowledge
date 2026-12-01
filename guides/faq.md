@@ -1,6 +1,6 @@
 ---
 title: Frequently Asked Questions
-description: Protocol FAQ: backing, fees, security testing, and how to buy or refund dmfUSD.
+description: "Protocol FAQ: backing, fees, security testing, and how to buy or refund dmfUSD."
 audience: both
 section: guides
 order: 1

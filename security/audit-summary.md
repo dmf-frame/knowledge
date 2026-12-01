@@ -1,6 +1,6 @@
 ---
 title: Security Summary (in-house)
-description: In-house security summary for dmfUSD: Foundry results, Certora checks, and static-analysis findings.
+description: "In-house security summary for dmfUSD: Foundry results, Certora checks, and static-analysis findings."
 audience: both
 section: security
 order: 1

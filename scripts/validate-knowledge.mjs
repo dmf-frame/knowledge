@@ -62,6 +62,27 @@ function parseFrontmatter(content) {
   return yaml;
 }
 
+/**
+ * The parser above splits on the first colon and keeps the rest as text, so it accepts frontmatter that a
+ * real YAML parser rejects. GitHub renders every document with a YAML parser, and an unquoted ": " inside a
+ * value turns it into a nested mapping: "Error in user YAML ... mapping values are not allowed in this
+ * context". Frontmatter here is flat key/value, so any unquoted colon-space is a defect.
+ */
+function unquotedColons(content) {
+  const match = content.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+  if (!match) return [];
+  const problems = [];
+  match[1].split(/\r?\n/).forEach((line, i) => {
+    if (/^\s*#/.test(line)) return;
+    const kv = line.match(/^(\w+):\s*(.*)$/);
+    if (!kv) return;
+    const raw = kv[2].trim();
+    if (raw.startsWith('"') || raw.startsWith("'") || raw.startsWith('[') || raw.startsWith('{')) return;
+    if (raw.includes(': ')) problems.push({ key: kv[1], line: i + 2 });
+  });
+  return problems;
+}
+
 function validateFile(filePath, { rootExempt }) {
   const rel = path.relative(KB_ROOT, filePath);
   const stat = fs.statSync(filePath);
@@ -80,6 +101,12 @@ function validateFile(filePath, { rootExempt }) {
       errors.push(`${rel}: missing or malformed YAML frontmatter`);
     }
   } else {
+    for (const { key, line } of unquotedColons(content)) {
+      errors.push(
+        `${rel}: frontmatter "${key}" (line ${line}) has an unquoted colon — real YAML reads it as a nested ` +
+          `mapping and GitHub shows "Error in user YAML". Quote the value.`,
+      );
+    }
     for (const field of REQUIRED_FRONTMATTER) {
       const v = fm[field];
       if (v === undefined || v === '' || v === null || (Array.isArray(v) && v.length === 0)) {

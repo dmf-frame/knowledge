@@ -1,6 +1,6 @@
 ---
 title: For Developers
-description: Integration reference for dmfUSD: addresses, ABI surface, events, and buy/refund flows.
+description: "Integration reference for dmfUSD: addresses, ABI surface, events, and buy/refund flows."
 audience: both
 section: guides
 order: 2

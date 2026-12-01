@@ -1,6 +1,6 @@
 ---
 title: Threat Model
-description: Residual risks for dmfUSD holders: USDC issuer risk, contract risk, and what the contract cannot do.
+description: "Residual risks for dmfUSD holders: USDC issuer risk, contract risk, and what the contract cannot do."
 audience: both
 section: security
 order: 5
