@@ -1,6 +1,6 @@
 ---
 title: What DMF is, and what it is not
-description: DMF is a reserve vault and an interface to that vault. It does not lend, borrow, or pool liquidity — and this page states each of those as a fact about deployed code, not as a regulatory conclusion.
+description: DMF is a reserve vault and an interface to that vault. It does not lend, borrow, or pool liquidity. Each statement here can be checked against the deployed code.
 tags: [overview, positioning, vault]
 updated: 2026-12-01
 ---
@@ -68,9 +68,3 @@ stated amount is rejected too, rather than silently priced lower.
 
 DMF does not run those venues, and DMF does not run a liquidity pool. A bridge or a swap you open on
 another website is a separate service: it is not this vault, and it is not DmfZap.
-
-## What this page does not say
-
-This page does not conclude anything about financial-regulation categories. Whether a product is a "service
-provider", an exchange, or something else in a legal sense is a question for counsel, not for a
-documentation page. The wording here describes what the contracts do and what they deliberately do not do.
