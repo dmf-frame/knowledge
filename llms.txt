@@ -3,6 +3,7 @@ https://raw.githubusercontent.com/dmf-frame/knowledge/main/CONTRIBUTING.md
 https://raw.githubusercontent.com/dmf-frame/knowledge/main/index.md
 https://raw.githubusercontent.com/dmf-frame/knowledge/main/llms.txt
 https://raw.githubusercontent.com/dmf-frame/knowledge/main/overview/what-is-dmf.md
+https://raw.githubusercontent.com/dmf-frame/knowledge/main/overview/what-dmf-is-and-is-not.md
 https://raw.githubusercontent.com/dmf-frame/knowledge/main/overview/key-concepts.md
 https://raw.githubusercontent.com/dmf-frame/knowledge/main/overview/architecture.md
 https://raw.githubusercontent.com/dmf-frame/knowledge/main/overview/roadmap.md

@@ -18,6 +18,7 @@ Complete listing of every file in the Knowledge Base, sorted by section.
 | Path | Title | Description | Audience |
 |---|---|---|---|
 | `/overview/what-is-dmf.md` | What is DMF? | High-level overview of DMF, dmfUSD, how it works | both |
+| `/overview/what-dmf-is-and-is-not.md` | What DMF Is, and Is Not | Reserve vault vs DeFi: no lending, no borrowing, no pool, the zap venue disclosed | both |
 | `/overview/key-concepts.md` | Key Concepts | Mint, redeem, full USDC backing, on-chain reserves, immutability | both |
 | `/overview/architecture.md` | System Architecture | Smart contracts on Base, USDC integration, reserves | both |
 | `/overview/roadmap.md` | Development Roadmap | Current state, upcoming features, long-term vision | both |

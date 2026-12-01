@@ -9,6 +9,13 @@ order: 2
 # DMF Knowledge Base Changelog
 
 ## 2026-12-01
+- Added `overview/what-dmf-is-and-is-not.md`. It settles the "is this DeFi?" question with facts rather than a
+  category claim: no borrow function, no collateral market, no DMF liquidity pool, and a fee that is not
+  interest and is not routed anywhere to earn a return. It also discloses that DmfZap swaps through an
+  external venue curated via `setVenue`, and that the zap holds nothing.
+- Corrected two statements that would not survive a reviewer reading the contracts: the zap is a DMF
+  contract, not a third-party venue; and the backing portion of the fee (60%, 0.15%) mints no tokens, while
+  the Operations portion (40%, 0.10%) is paid per fee-recipient logic.
 - Corrected the MiniPay listing status. DMF is **not** in the MiniPay directory yet; the application is pending, and dmfam.org shows the Celo route as *Coming soon* with no link. `overview/celo-and-minipay.md` and `education/celo-how-to-use-minipay.md` said the app "runs inside MiniPay", which is now false, and a customer-facing assistant quoting that page would have contradicted the website in the same conversation.
 - Removed the recorded app version (2.0.32) from both pages. A version stamped into documentation is stale within days and is not something the assistant should ever quote.
 - Fee caps are now stated per deployment, because the cap is a different number on each chain. Read from the contracts on 2026-12-01: Base dmfUSD `MAX_VARIABLE_FEE_USDC()` = 20,000,000 (20 USDC at 6 decimals); Celo dmfUSD `feeCap()` = 20,000,000 (20 USDT); Celo dmfGOLD `feeCap()` = 5,000 (0.005 XAUt0). `guides/faq.md`, `guides/for-users.md` and `protocol/fee-mechanism.md` previously said "capped at $20" without saying which deployment, so an answer to a Celo question could pick up the Base cap.
