@@ -6,6 +6,8 @@ https://raw.githubusercontent.com/dmf-frame/knowledge/main/overview/what-is-dmf.
 https://raw.githubusercontent.com/dmf-frame/knowledge/main/overview/what-dmf-is-and-is-not.md
 https://raw.githubusercontent.com/dmf-frame/knowledge/main/overview/key-concepts.md
 https://raw.githubusercontent.com/dmf-frame/knowledge/main/overview/architecture.md
+https://raw.githubusercontent.com/dmf-frame/knowledge/main/overview/transparency.md
+https://raw.githubusercontent.com/dmf-frame/knowledge/main/overview/white-paper.md
 https://raw.githubusercontent.com/dmf-frame/knowledge/main/overview/roadmap.md
 https://raw.githubusercontent.com/dmf-frame/knowledge/main/education/how-to-use-dmf.md
 https://raw.githubusercontent.com/dmf-frame/knowledge/main/education/how-to-verify-backing.md
@@ -19,6 +21,7 @@ https://raw.githubusercontent.com/dmf-frame/knowledge/main/protocol/smart-contra
 https://raw.githubusercontent.com/dmf-frame/knowledge/main/protocol/addresses.md
 https://raw.githubusercontent.com/dmf-frame/knowledge/main/protocol/fee-mechanism.md
 https://raw.githubusercontent.com/dmf-frame/knowledge/main/protocol/invariants.md
+https://raw.githubusercontent.com/dmf-frame/knowledge/main/security/security-and-assurance.md
 https://raw.githubusercontent.com/dmf-frame/knowledge/main/security/audit-summary.md
 https://raw.githubusercontent.com/dmf-frame/knowledge/main/security/invariants-testing.md
 https://raw.githubusercontent.com/dmf-frame/knowledge/main/security/certora-verification.md

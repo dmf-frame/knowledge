@@ -21,6 +21,8 @@ Complete listing of every file in the Knowledge Base, sorted by section.
 | `/overview/what-dmf-is-and-is-not.md` | What DMF Is, and Is Not | Reserve vault vs DeFi: no lending, no borrowing, no pool, the zap venue disclosed | both |
 | `/overview/key-concepts.md` | Key Concepts | Mint, redeem, full USDC backing, on-chain reserves, immutability | both |
 | `/overview/architecture.md` | System Architecture | Smart contracts on Base, USDC integration, reserves | both |
+| `/overview/transparency.md` | Transparency | Reserve and liabilities, and where to check both on Base and Celo | both |
+| `/overview/white-paper.md` | White Paper | How dmfUSD works, fee split, backing, contract architecture, minimums, Celo deployment | both |
 | `/overview/roadmap.md` | Development Roadmap | Current state, upcoming features, long-term vision | both |
 | `/overview/celo-and-minipay.md` | Celo and MiniPay | Celo vaults for dmfGOLD and dmfUSD, the zap, and the MiniPay app | both |
 
@@ -61,6 +63,7 @@ Complete listing of every file in the Knowledge Base, sorted by section.
 
 | Path | Title | Description | Audience |
 |---|---|---|---|
+| `/security/security-and-assurance.md` | Security and Assurance | Verification stack: economic security, test layers, validations, profiles, Celo record | both |
 | `/security/audit-summary.md` | Security Summary (in-house) | Foundry test results, Certora rules, static analysis | both |
 | `/security/testing-approach.md` | Security Testing Approach | In-house testing and exploit-canary methodology | both |
 | `/security/invariants-testing.md` | Foundry Invariant Test Results | Real fuzz and invariant names and counts | both |

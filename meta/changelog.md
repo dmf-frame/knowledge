@@ -20,6 +20,7 @@ order: 2
 - Removed the recorded app version (2.0.32) from both pages. A version stamped into documentation is stale within days and is not something the assistant should ever quote.
 - Fee caps are now stated per deployment, because the cap is a different number on each chain. Read from the contracts on 2026-12-01: Base dmfUSD `MAX_VARIABLE_FEE_USDC()` = 20,000,000 (20 USDC at 6 decimals); Celo dmfUSD `feeCap()` = 20,000,000 (20 USDT); Celo dmfGOLD `feeCap()` = 5,000 (0.005 XAUt0). `guides/faq.md`, `guides/for-users.md` and `protocol/fee-mechanism.md` previously said "capped at $20" without saying which deployment, so an answer to a Celo question could pick up the Base cap.
 - `reference/celo-network-config.md` carried the verified decimals fact in a TODO comment. It is now stated in the page: both reserves report 6 decimals, which is what makes 5,000 raw equal 0.005 XAUt0.
+- Moved three documents off dmfam.org into the KB, so the technical detail lives with the rest of the reference material: Security and Assurance (`security/security-and-assurance.md`), Transparency (`overview/transparency.md`) and the White Paper (`overview/white-paper.md`). Content is verbatim from the pages; only the frontmatter and a provenance line are new.
 
 ## 2026-11-27
 - Added the Celo mainnet deployment beside the existing Base pages. Celo has two vaults, dmfGOLD backed by XAUt0 and dmfUSD backed by USDT, plus DmfZap. They are separate contracts from the Base dmfUSD, with separate reserves. A balance does not move between the chains inside either app.
