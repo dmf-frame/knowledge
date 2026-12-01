@@ -47,8 +47,8 @@ to work for a return. DMF does something narrower: it holds a reserve and issues
 The fee is the vault's own charge: 0.25% per buy or sell, capped per deployment — 20 USDC on Base, 20
 USDT for Celo dmfUSD, 0.005 XAUt0 for Celo dmfGOLD. Of that fee, 60% (0.15%) stays in the vault as
 additional backing and **mints no tokens** for that portion; the remaining 40% (0.10%) is the Operations
-commission, which on Celo is minted as vault shares to the fee recipient at the pre-call price — no
-reserve is paid out of the vault. See `protocol/fee-mechanism.md`.
+commission: on Base it is minted as dmfUSD to the operations-fee recipients, and on Celo as vault shares
+to the fee recipient. In neither case is reserve paid out of the vault. See `protocol/fee-mechanism.md`.
 
 ## On Celo, gold purchases can use one extra contract
 
