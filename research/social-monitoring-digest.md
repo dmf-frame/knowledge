@@ -6,6 +6,10 @@ section: research
 order: 13
 ---
 
+> _Historical draft, marked 2026-12-01. This was written while the product was Base-only; some deployment
+> facts may have moved on. Live values are in [deployed contract addresses](../protocol/addresses.md) and the
+> Celo deployment is described in [Celo contracts](../protocol/celo-contracts.md)._
+
 # Social Media Monitoring for DeFi - DMF Mentor Research Digest
 Date: 2026-06-22
 Focus: Detecting scams, impersonation, and misinformation around DMF (dmfUSD on Base: 0x3a6f90b8517ff16b7a8c368f05f38bb03afd4aa7)

@@ -27,8 +27,6 @@ Full mechanism, owner surface, and verification figures: [Celo contracts](../pro
 
 XAUt0 backs dmfGOLD. USDT backs the Celo dmfUSD. On 2026-11-27 both reserve tokens returned `decimals() = 6` on the public RPC, and both share tokens returned 6. The vault constructor reverts with `InvalidTokenDecimals` if the reserve does not report 6.
 
-<!-- TODO(verify): the task fact sheet says XAUt0 has 8 decimals. The live token at the address above reports 6, which is also what the constructor requires. The gold fee cap of 0.005 XAUt0 is 5,000 raw units at 6 decimals. Live feeCap() on dmfGOLD is 5000. Live feeCap() on the Celo dmfUSD is 20000000, which is 20 USDT at 6 decimals. -->
-
 ## ABIs in this repository
 
 The files are the `abi` arrays from the build artifacts of the deployed contracts. They are not hand-written.

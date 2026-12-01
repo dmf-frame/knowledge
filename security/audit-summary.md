@@ -1,6 +1,6 @@
 ---
 title: Security Summary (in-house)
-description: "In-house security summary for dmfUSD: Foundry results, Certora checks, and static-analysis findings."
+description: "In-house security summary for both deployments: the Base dmfUSD suite, the Celo vault suite, Certora checks and static-analysis findings."
 audience: both
 section: security
 order: 1
@@ -8,10 +8,14 @@ order: 1
 
 # Security Summary (in-house)
 
-**Date**: 2026-09-28 (last verified)
-**Contract**: dmfUSD (Solidity 0.8.30)
+**Date**: 2026-12-01 (last verified)
+**Contracts**: dmfUSD on Base (Solidity 0.8.30), and dmfGOLD, dmfUSD and DmfZap on Celo
 **Repository**: DMF-org (site + contract source)
-**Type**: In-house verification — no external audit firm has been engaged (see [Testing Approach](./testing-approach.md))
+**Type**: In-house verification — no external audit firm has been engaged (see [Testing Approach](./testing-approach.md)).
+Independent review of the Celo deployment is in progress.
+
+This page describes the **Base** suite in detail, because it is the longer record. The Celo suite, its counts and
+its one structural difference are in [The Celo deployment](#the-celo-deployment) at the end.
 
 ## Testing Methodology
 
@@ -103,8 +107,36 @@ Zero high-severity findings in the current test suite — 60 tests (24 unit + 12
 
 ---
 
+## The Celo deployment
+
+Celo was verified separately, against its own source and its own deployed bytecode. The counts are different from
+Base because the contract set is different: two vaults and a zap.
+
+| Check | Result |
+|---|---|
+| Certora formal verification | 15 rules, all verified, no violation found |
+| Slowest rule | `price_never_falls_on_refund`, 7200 s budget, completes in 1838 s |
+| Negative control | the rules were shown to bite — deleting one guard makes its own rule fail |
+| Foundry suite | 170 passed, 0 failed, 2 skipped (172 total) |
+| Live-fork suite | 10 tests against deployed bytecode and real chain state |
+| Transaction replay | 22 blocks, 86 calls, re-executed against the state before each block; result matched the chain |
+| Build identity | deployed bytecode of all three contracts matched a rebuild, constructor immutables masked, metadata compared |
+
+DmfZap carries three verified contract rules (owner-only curation, no dangerous target, unlisted venue reverts)
+plus a links-soundness check. Its three value-flow properties are **not** formally proven; they rest on behavioural
+tests, the live-fork suite and the replay. That distinction is deliberate — the page states what is proven and what
+is tested.
+
+One Celo property reads differently from Base: the vaults track `accountedReserves`, and `totalAssets()` returns it.
+A reserve token sent straight to a vault stays in the token balance and does not enter the accounted reserve, so
+`RESERVE.balanceOf` can sit above `totalAssets()`. Backing is therefore compared as `totalAssets()` against
+`totalSupply()`, never `balanceOf`. The full property list is in [Celo vault invariants](../protocol/celo-invariants.md)
+and the roles and caps in [Celo contracts](../protocol/celo-contracts.md).
+
 ## In-house only
 
-In-house security only. Foundry: 60 tests, 0 failures, 104M+ ops. Certora: 10 checks. Slither/Aderyn: 0 High (16 Medium assessed benign; 4 Low). Testing uses an exploit-canary methodology. USDC-backed on Base; owner cannot touch funds. No user volume yet (totalSupply 0 at the time of writing), so the record is code-verified rather than battle-tested by real usage.
+In-house security only. Foundry: 60 tests, 0 failures, 104M+ ops. Certora: 10 checks. Slither/Aderyn: 0 High (16 Medium assessed benign; 4 Low). Testing uses an exploit-canary methodology. USDC-backed on Base, and XAUt0- and USDT-backed on Celo; the owner cannot touch funds on either deployment. The
+record is code-verified — tests, formal rules and a full replay of every transaction that has touched the Celo
+product — rather than proven by long usage.
 
 See [Testing Approach](./testing-approach.md) for why DMF tests in-house (no external audit firms).

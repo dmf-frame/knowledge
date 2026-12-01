@@ -57,8 +57,6 @@ Above the size where the cap binds, the fee stops growing. For gold that size is
 
 The fee splits. Of the capped fee, 10/25 is the operations commission and 15/25 stays in the vault as reserve. The commission is minted as shares to `devFeeRecipient`, at the pre-call price. No reserve token is paid to that address. Reserve leaves the vault only on a user's refund. `previewFees(uint256 principal)` returns `(devFee, backingFee)` in reserve units.
 
-<!-- TODO(verify): the task fact sheet says the fee is taken in the reserve token and does not describe a split. The vault source and previewFees split the capped fee 10/25 minted as shares and 15/25 retained as reserve. Reserve is not sent to the recipient. -->
-
 Below a principal of 400 atoms the fee rounds down to zero. The arithmetic is in [Celo fees](../education/celo-understanding-fees.md). The owner cannot change the rate or the cap.
 
 ## Owner powers
@@ -76,15 +74,11 @@ What the deployed ABI actually exposes:
 | dmfGOLD, dmfUSD | `setDevFeeRecipient(address)` | Changes who receives the commission shares. It does not change the fee rate or the cap, and it cannot withdraw the reserve. |
 | dmfGOLD, dmfUSD | `renounceOwnership()` | Present from Ownable2Step. |
 
-<!-- TODO(verify): the task fact sheet calls the complete owner list "venue curation" and "two-step ownership transfer", and says nothing else. The vault ABI also has setDevFeeRecipient. The zap ABI transfers ownership in one call and has no acceptOwnership. -->
-
 The formal rules on the zap cover owner-only curation, the refusal of a dangerous target, and the revert on an unlisted venue. They are in [Celo vault invariants](celo-invariants.md).
 
 Deployment sender recorded for all three contracts: `0x7C5F7c1735abc99e999684d97b9e0d77b662efe8`.
 
 Owner read from all three contracts on 2026-11-27: `0x775B9ddcDB777b6A79aD0B2FdeEd7f33a2ae4568`.
-
-<!-- TODO(verify): the task fact sheet labels 0x7C5F7c1735abc99e999684d97b9e0d77b662efe8 as owner and deployer. The review evidence and a 2026-11-27 owner() read on all three contracts return 0x775B9ddcDB777b6A79aD0B2FdeEd7f33a2ae4568. The 0x7C5F address matches the deployment sender in the review cover. -->
 
 ## What is absent
 

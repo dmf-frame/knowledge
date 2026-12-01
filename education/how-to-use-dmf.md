@@ -1,14 +1,18 @@
 ---
 title: "How to Use DMF"
-description: "Step-by-step guide for connecting your wallet, minting dmfUSD, redeeming for USDC, and checking your balance."
+description: "Step-by-step guide for both deployments: connecting a wallet and buying on Base, and the Celo route through the DMF app, with the addresses to check."
 audience: human
 section: education
-date: 2026-09-27
+date: 2026-12-01
 ---
 
 # How to Use DMF
 
-Alright, let's get you up and running with DMF on Base. This guide walks you through everything — connecting your wallet, minting dmfUSD, sending it around, and cashing out when you need to.
+Alright, let's get you up and running with DMF. This guide walks through connecting your wallet, buying,
+sending, and cashing out.
+
+The steps below are written for **Base**, where you buy dmfUSD with USDC and need a little ETH for gas. If you are
+on **Celo**, the flow is the same in shape but the assets are different — jump to [Using DMF on Celo](#using-dmf-on-celo).
 
 ## What You'll Need
 
@@ -76,9 +80,43 @@ Need your USDC back? No problem — no lockup, no waiting period.
 4. Click **Refund** and confirm the transaction.
 5. USDC lands back in your wallet seconds after confirmation.
 
+## Using DMF on Celo
+
+Celo is a separate deployment with its own contracts. Two things differ from the Base walkthrough: the reserve
+token you pay with, and the fact that your gas token is CELO, not ETH.
+
+**Where to go.** The DMF app for Celo runs at `https://app.dmfam.org`. dmfam.org shows the Celo route as
+*Coming soon* because DMF is **not listed in MiniPay yet** — the listing is pending, so there is nothing to open
+from inside that wallet. Use app.dmfam.org until it is approved. [Celo and MiniPay](../overview/celo-and-minipay.md)
+is the page that tracks this.
+
+**What you buy with.**
+
+| You want | Pay with | You receive | Contract |
+|---|---|---|---|
+| Gold exposure | XAUt0 | dmfGOLD | `0xcD9Ec61ddcF49510865751F4228b2F78B04EaaEf` |
+| Dollars | USDT | dmfUSD (Celo) | `0x332df3474c68353cbE1eCa57D5418B34cbBC17F0` |
+
+Both reserves and both share tokens use **6 decimals**. If a wallet shows an absurd number of tokens, the
+decimals are wrong, not the balance.
+
+**Buying gold in one transaction.** The gold vault can be bought through **DmfZap**
+(`0x4e9136906265175d0f8167F7f2Ee92Ea4EE1Aa9e`), which takes your token, swaps it at a venue the contract's owner
+has allowed, and mints the shares to you in the same transaction. If the swap returns less than the minimum you
+stated, or the vault mints fewer shares than you required, the transaction reverts and nothing happens. Any of your
+payment the swap does not use comes back. The zap does not keep a balance.
+
+**Adding the tokens to your wallet.** Add the vault address above, not the Base one. The Celo dmfUSD and the Base
+dmfUSD are different contracts at different addresses, and a balance does not move between them.
+
+**Checking the reserves.** On Celoscan or Celo Blockscout, read `totalAssets()` on the vault and compare it with
+`totalSupply()`. Do not use `balanceOf` for that comparison: a token sent straight to the vault sits outside the
+accounted reserve. [Verifying backing on Celo](celo-verifying-backing.md) walks through it.
+
 ## A Few Things to Keep in Mind
 
-- **Gas is a thing**: All operations need a tiny bit of ETH for gas. Keep a little ETH handy in your wallet.
+- **Gas is a thing**: On Base, all operations need a little ETH for gas. On Celo, the gas token is CELO. Keep
+  some handy either way.
 - **Small fees**: Buying and refunding may have small fees. Check out [Understanding Fees](understanding-fees.md) for the details.
 - **Interface minimums**: the buy/sell card applies a 0.1 USDC / 0.1 dmfUSD minimum. That is an interface limit only — the contract itself rejects just zero amounts, so you can always call `buy()` or `refund()` directly for smaller amounts.
 - **Always redeemable**: There's no lockup. Your USDC is yours whenever you want it.

@@ -53,4 +53,3 @@ If `totalAssets()` is below `totalSupply()`, the accounted reserve does not cove
 
 The contract-level description of the same check is in [Celo contracts](../protocol/celo-contracts.md). Buying and redeeming in the app is in [How to use DMF in MiniPay](celo-how-to-use-minipay.md).
 
-<!-- TODO(verify): the task says to compare the reserve token balance with supply. The vault prices off accountedReserves, returned by totalAssets(). A direct transfer stays in balanceOf and is not credited to the price. The steps above ask for both reads. -->

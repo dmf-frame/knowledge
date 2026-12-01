@@ -70,6 +70,20 @@ const PARKED_TOOLS = new Set(['site_ask_support']);
 Parking is a one-line change on purpose: the surface shrinks without deleting code, and re-enabling is the
 reverse. Current parked set: `site_ask_support` (support service offline).
 
+## Chain argument
+
+DMF runs on two chains, so any tool that returns an address, a balance, a cap or a reserve must say which
+deployment it read. The current site tools are **Base-first**: `site_get_transparency` reads the Base pool. A Celo
+call needs its chain named in the response rather than inferred from the token name, because dmfUSD exists at two
+different addresses.
+
+- Base (8453): dmfUSD `0x3a6f90b8517ff16b7a8c368f05f38bb03afd4aa7`, reserve USDC.
+- Celo (42220): dmfGOLD `0xcD9Ec61ddcF49510865751F4228b2F78B04EaaEf` (reserve XAUt0) and dmfUSD
+  `0x332df3474c68353cbE1eCa57D5418B34cbBC17F0` (reserve USDT). The Celo app runs at app.dmfam.org, and DMF is not
+  listed in MiniPay yet.
+
+On Celo, backing is `totalAssets()` against `totalSupply()`, on the correct vault — not `balanceOf`.
+
 ## Safety Tier Model
 
 | Tier | Label | readOnlyHint | User Confirm | Examples |

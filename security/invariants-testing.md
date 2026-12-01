@@ -1,6 +1,6 @@
 ---
 title: Foundry Invariant Test Results
-description: The 8 stateful invariants, fuzz coverage, and the exact test profile behind the published operation counts.
+description: "The Foundry evidence on both deployments — the 8 stateful invariants and fuzz coverage on Base, and the counts for the Celo suites."
 audience: both
 section: security
 order: 4
@@ -28,7 +28,7 @@ Names below are the eight `invariant_*` functions in `test/dmfUSDv2Handler.t.sol
 |----------------|------|-------|--------|-------------|
 | `invariant_totalAssets_matches_balance` | 100,000 | 128 | PASS | `totalAssets()` ≡ `USDC.balanceOf(contract)` |
 | `invariant_solvency` | 100,000 | 128 | PASS | USDC reserves always cover total supply |
-| `invariant_maximum_fee_bound` | 100,000 | 128 | PASS | Fee at threshold ≤ $20 cap |
+| `invariant_maximum_fee_bound` | 100,000 | 128 | PASS | Fee at threshold ≤ the 20 USDC cap |
 | `invariant_fee_split_integrity` | 100,000 | 128 | PASS | Dev fee + backing fee always equals total fee |
 | `invariant_no_deposit_cap` | 100,000 | 128 | PASS | Unlimited deposit capacity (`maxDeposit`) |
 | `invariant_callSummary` | 100,000 | 128 | PASS | Handler call bookkeeping consistent |
@@ -41,7 +41,7 @@ With depth = 128, each sequence can contain up to 128 function calls before chec
 
 - Multiple buys at different amounts
 - Buy → transfer → refundTo → buy → refund → transfer
-- Fee cap boundary at exactly $20 and above
+- Fee cap boundary at exactly the 20 USDC cap and above
 - Zero amounts, maximum amounts, and everything in between
 - Multiple concurrent users
 
@@ -69,6 +69,25 @@ Names below are the sixteen `testFuzz_*` functions in `test/dmfUSDv2Fuzz.t.sol`.
 | `testFuzz_multipleBuys_Pincreases` | 100,000 | PASS |
 
 All tests passed with zero failures.
+
+## The Celo suites
+
+Celo was tested separately, on its own source and against its own deployed bytecode. Different contract set, so
+different numbers:
+
+| Suite | Result |
+|---|---|
+| Foundry | 170 passed, 0 failed, 2 skipped (172 total) |
+| Live fork | 10 tests against the deployed bytecode and real chain state |
+| Replay | every transaction that touched the product — 22 blocks, 86 calls — re-executed against the state before its block; the resulting state matched the chain |
+| Certora | 15 rules, all verified (see [Certora verification](certora-verification.md)) |
+
+The invariant names differ from the Base list above, because the Celo vaults account for reserves explicitly
+(`accountedReserves`) rather than reading a live balance. The property set, and which rules are proofs as opposed to
+behavioural tests, is in [Celo vault invariants](../protocol/celo-invariants.md).
+
+The fee bound on Celo is per vault: 5,000 raw XAUt0 (0.005 XAUt0) for dmfGOLD and 20,000,000 raw USDT (20 USDT) for
+the Celo dmfUSD.
 
 ## Independent re-run (2026-09-28)
 

@@ -16,7 +16,7 @@ Review the following {codeType} that interacts with the DMF protocol. Evaluate c
 The dmfUSD contract (`app/dmftokens/dmfUSD.sol` in DMF-org, Base mainnet chain 8453) is:
 - An ERC-20 token with an ERC-4626-style **read-only** quote surface. It is NOT an ERC-4626 vault: `deposit()`, `mint()`, `withdraw()` and `redeem()` do not exist. Buy = `buy(uint256 usdcAmount)`, refund = `refund(uint256 tokenAmount)` / `refundTo(address recipient, uint256 tokenAmount)`.
 - Backing: live `USDC.balanceOf(address(this))` — no separate reserve accounting variable.
-- Direct fee: 0.25% capped at $20 (`TOTAL_FEE_BPS = 25n`, `MAX_VARIABLE_FEE_USDC = 20_000_000n`). Split: 60% (0.15%) retained as USDC backing, 40% (0.10%) minted as dmfUSD for operations.
+- Direct fee: 0.25%, capped at 20 USDC on Base (`TOTAL_FEE_BPS = 25n`, `MAX_VARIABLE_FEE_USDC = 20_000_000n`; the Celo vaults cap at `feeCap()` = 5,000 raw XAUt0 and 20,000,000 raw USDT). Split on Base: 60% (0.15%) retained as USDC backing, 40% (0.10%) minted as dmfUSD for operations. On Celo the 10/25 commission is minted as vault shares.
 - NO oracles, NO liquidation, NO collateral types, NO debt positions, NO CDP mechanics.
 - Non-custodial, immutable, no admin keys. Owner has only standard Ownable2Step admin duties.
 - `getBackingPerToken()` = USDC balance / totalSupply — always >= 1.0, grows over time.

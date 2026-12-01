@@ -1,6 +1,6 @@
 ---
 title: Certora Formal Verification
-description: The 10 Certora Prover checks run against dmfUSD, with rule names and what each one proves.
+description: "The Certora Prover checks run against both deployments — the 10 Base dmfUSD rules, and the 15 rules on the Celo vaults and DmfZap."
 audience: both
 section: security
 order: 3
@@ -8,7 +8,7 @@ order: 3
 
 # Certora Formal Verification
 
-The dmfUSD contract was formally verified using the Certora Prover to mathematically prove critical protocol invariants.
+Both deployments were formally verified with the Certora Prover. The Base dmfUSD contract carries 10 checks; the Celo vaults and DmfZap carry 15 rules. The two runs are separate and the rule names differ.
 
 ## Full Spec (10 Checks Verified)
 
@@ -33,6 +33,30 @@ The complete Certora verification proved 10 checks across two spec files coverin
 | `public_solvency_view_is_covered` | Rule | ✅ | Public solvency view is sound |
 | `buy_pulls_exact_usdc_and_does_not_dilute` | Rule | ✅ | buy() pulls exact USDC without diluting existing holders |
 | `refund_cannot_overdraw_or_dilute` | Rule | ✅ | refund() cannot overdraw reserves or dilute holders |
+
+## The Celo run (15 rules, all verified)
+
+The Celo deployment verified 15 rules across the two vaults and DmfZap, with no violation found. Fourteen complete
+in seconds.
+
+One needs a larger solver budget: **`price_never_falls_on_refund`** is given 7200 s and completes in 1838 s. That
+is a slow rule, not a failing one — it reasons about the share price across the whole redeem path, and the prover
+needs room to finish.
+
+DmfZap carries three contract rules:
+
+- owner-only curation (`setVenue`)
+- no dangerous target can be curated (the reserve, the zap, the vault and the zero address are rejected)
+- an unlisted venue reverts (`VenueNotAllowed`)
+
+plus a **links-soundness** check, which shows those rules reason about the right instances rather than vacuously.
+
+The rules were shown to bite: deleting a single guard makes its own rule fail, so a green result is not vacuous.
+
+**What is not proven on Celo.** DmfZap's three value-flow properties — that the swap output reaches the vault, that
+the minimum is enforced end to end, and that unused input returns — are not formally proven. They rest on
+behavioural tests, the live-fork suite and the transaction replay. Rule names and the full property list are in
+[Celo vault invariants](../protocol/celo-invariants.md).
 
 ## Structural Approach
 

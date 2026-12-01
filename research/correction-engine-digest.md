@@ -6,6 +6,10 @@ section: research
 order: 3
 ---
 
+> _Historical draft, marked 2026-12-01. This was written while the product was Base-only; some deployment
+> facts may have moved on. Live values are in [deployed contract addresses](../protocol/addresses.md) and the
+> Celo deployment is described in [Celo contracts](../protocol/celo-contracts.md)._
+
 # Correction Engine / Truth Firewall Digest
 
 **Date:** 2026-06-22

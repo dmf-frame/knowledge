@@ -9,6 +9,12 @@ order: 2
 # DMF Knowledge Base Changelog
 
 ## 2026-12-01
+### 2026-12-01 — deleted the superseded overview page
+- Deleted `overview/what-is-dmf.md` (dated 2026-09-29). It described Base as the whole product, and its
+  material now lives in `overview/what-dmf-is-and-is-not.md` and `overview/celo-and-minipay.md`. Every
+  index, README, llms.txt and agent-routing reference was repointed; entries in `meta/wrong-claims.json`
+  now name the surviving document.
+
 - Added `overview/what-dmf-is-and-is-not.md`. It settles the "is this DeFi?" question with facts rather than a
   category claim: no borrow function, no collateral market, no DMF liquidity pool, and a fee that is not
   interest and is not routed anywhere to earn a return. It also discloses that DmfZap swaps through an

@@ -1,6 +1,6 @@
 ---
 title: DMF Bot Integration Guide
-description: Technical guide for monitoring and information bots for current dmfUSD support
+description: Technical guide for read-only monitoring and information bots, on either deployment, including which read gives the backing on Celo.
 audience: ai
 section: agents
 order: 4
@@ -10,7 +10,8 @@ order: 4
 
 ## Overview
 
-This guide covers read-only monitoring and information bots for the current dmfUSD model.
+This guide covers read-only monitoring and information bots. It applies to both deployments; where a read differs
+between them, both are given.
 
 Current dmfUSD does not use a legacy collateralized-debt automation model.
 
@@ -18,9 +19,12 @@ Current dmfUSD does not use a legacy collateralized-debt automation model.
 
 ### 1. Reserve Monitor Bot
 
-- Reads the dmfUSD contract USDC balance.
-- Reads dmfUSD `totalSupply()`.
-- Computes backing ratio as `USDC.balanceOf(dmfUSD) / totalSupply`.
+- **Base:** read `USDC.balanceOf(dmfUSD)` and `totalSupply()`, and compute the ratio from those two. On Base the live
+  balance *is* the reserve.
+- **Celo:** read `totalAssets()` and `totalSupply()` on each vault — dmfGOLD (reserve XAUt0) and dmfUSD (reserve
+  USDT). Do **not** use `balanceOf` for this: a reserve token sent straight to a Celo vault sits outside the
+  accounted reserve, so `balanceOf` overstates backing.
+- All amounts on both chains are 6-decimal. A ratio computed without that assumption will be out by 10^12.
 - Alerts only on unexpected data or RPC failures, not liquidation thresholds.
 
 ### 2. Information Bot
@@ -30,7 +34,15 @@ Current dmfUSD does not use a legacy collateralized-debt automation model.
 - Does not hold private keys.
 - Does not execute transactions for users.
 
-### 3. Route Monitor Bot
+### 3. Chain-aware information bot
+
+- Takes the chain as an explicit parameter rather than inferring it. The two chains share token names, not
+  contracts, so an answer without a chain is ambiguous.
+- Returns the right address table for that chain, and says so when a question is about the other one.
+- Never answers a MiniPay availability question with "yes": DMF is not listed in MiniPay yet, and the app runs at
+  app.dmfam.org.
+
+### 4. Route Monitor Bot
 
 - Monitors multi-chain route availability if connected to the app/API.
 - Reports live route fees and chain/token availability from the live source.

@@ -14,7 +14,7 @@
       "severity": "high",
       "scam_risk": true,
       "sources": [
-        "overview/what-is-dmf.md",
+        "overview/what-dmf-is-and-is-not.md",
         "protocol/invariants.md",
         "reference/comparison/common-defi-mechanics-and-risks.md"
       ]
@@ -31,7 +31,7 @@
       "severity": "high",
       "scam_risk": true,
       "sources": [
-        "overview/what-is-dmf.md",
+        "overview/what-dmf-is-and-is-not.md",
         "protocol/invariants.md"
       ]
     },
@@ -47,7 +47,7 @@
       "severity": "high",
       "scam_risk": true,
       "sources": [
-        "overview/what-is-dmf.md",
+        "overview/what-dmf-is-and-is-not.md",
         "reference/comparison/vs-traditional-stablecoins.md",
         "reference/comparison/common-defi-mechanics-and-risks.md"
       ]
@@ -64,7 +64,7 @@
       "severity": "medium",
       "scam_risk": false,
       "sources": [
-        "overview/what-is-dmf.md",
+        "overview/what-dmf-is-and-is-not.md",
         "guides/faq.md"
       ]
     },
@@ -142,7 +142,7 @@
       "severity": "high",
       "scam_risk": false,
       "sources": [
-        "overview/what-is-dmf.md",
+        "overview/what-dmf-is-and-is-not.md",
         "agents/ai-assistant-guide.md",
         "reference/comparison/common-defi-mechanics-and-risks.md"
       ]
@@ -191,7 +191,7 @@
       "severity": "high",
       "scam_risk": true,
       "sources": [
-        "overview/what-is-dmf.md",
+        "overview/what-dmf-is-and-is-not.md",
         "reference/comparison/vs-traditional-stablecoins.md"
       ]
     },
@@ -271,7 +271,7 @@
       "scam_risk": true,
       "sources": [
         "protocol/smart-contracts.md",
-        "overview/what-is-dmf.md"
+        "overview/what-dmf-is-and-is-not.md"
       ]
     },
     {
@@ -285,7 +285,7 @@
       "severity": "medium",
       "scam_risk": false,
       "sources": [
-        "overview/what-is-dmf.md",
+        "overview/what-dmf-is-and-is-not.md",
         "guides/for-users.md"
       ]
     },
@@ -332,7 +332,7 @@
       "severity": "high",
       "scam_risk": false,
       "sources": [
-        "overview/what-is-dmf.md",
+        "overview/what-dmf-is-and-is-not.md",
         "protocol/invariants.md"
       ]
     },

@@ -31,7 +31,8 @@ The critical question is: **what backs the token, and where is it held?**
 
 The reserve is held in a smart contract on-chain. Anyone can verify the reserve balance at any time.
 
-**Example**: dmfUSD (backed by USDC in an on-chain contract).
+**Example**: dmfUSD on Base (backed by USDC in an on-chain contract), and on Celo dmfGOLD (backed by XAUt0) and
+the Celo dmfUSD (backed by USDT) — three vaults, three reserves, no shared state.
 - 100% reserve ratio.
 - Real-time verifiable.
 - No counterparty risk from custodians.

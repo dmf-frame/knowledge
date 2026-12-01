@@ -34,7 +34,7 @@ This KB is the authoritative reference for understanding how DMF works, how to u
 
 ## Quick Links
 
-- [What is DMF?](overview/what-is-dmf.md) — Get started with the high-level overview
+- [What DMF is, and what it is not](overview/what-dmf-is-and-is-not.md) — what the contracts do, and what they do not
 - [Key Concepts](overview/key-concepts.md) — Understand buy, refund, backing, and more
 - [Architecture](overview/architecture.md) — Smart contract and system design
 - [How to Use DMF](education/how-to-use-dmf.md) — End-user step-by-step guide

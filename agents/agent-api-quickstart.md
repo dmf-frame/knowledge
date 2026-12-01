@@ -93,6 +93,7 @@ Every response includes:
   "reason": "Address does not match official dmfUSD contract. DMF-like name detected.",
   "recommended_action": "revoke_approvals_immediately",
   "official_reference": "0x3a6f90b8517ff16b7a8c368f05f38bb03afd4aa7",
+  "chain": "base",
   "confidence": "high",
   "knowledge_commit": "a1b2c3d4e5f6",
   "timestamp": "2026-06-22T21:05:00Z"
@@ -114,6 +115,9 @@ Every response includes:
 
 ## Ground Truth (Never Contradict)
 
+- **Two deployments, no shared state.** Base (chain 8453): dmfUSD backed by USDC. Celo (chain 42220): dmfGOLD
+  backed by XAUt0 and a separate dmfUSD backed by USDT, plus DmfZap for one-transaction gold buys. Ask for the chain
+  before quoting an address, a cap, or a balance; the same token name does not mean the same contract.
 - **dmfUSD** on Base is a full-reserve token backed by USDC held in an immutable contract — at least 1:1, with backing per token **growing** over time as protocol fees are allocated to the reserve. It is NOT a stablecoin; there is no fixed peg. Celo is a separate deployment: dmfGOLD backed by XAUt0, and a separate dmfUSD backed by USDT. See [Celo and MiniPay](../overview/celo-and-minipay.md).
 - There are **no oracles**, **no liquidation mechanics**, and **no algorithmic supply adjustments**.
 - The protocol is immutable. No admin keys can seize or freeze user funds.

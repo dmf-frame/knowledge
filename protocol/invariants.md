@@ -1,6 +1,6 @@
 ---
 title: Protocol Invariants
-description: Properties the dmfUSD contract must always satisfy, and the Foundry and Certora verification behind each.
+description: The properties the contracts must always satisfy on each deployment, and the Foundry and Certora verification behind each.
 audience: both
 section: protocol
 order: 4
@@ -8,7 +8,13 @@ order: 4
 
 # Protocol Invariants
 
-The DMF protocol is built on a set of mathematical invariants that must hold true under all conditions. They are checked by two independent systems: the 8 Foundry stateful invariant tests (100,000 runs each at depth 128 under the `security` test profile) and 10 Certora Prover checks. The list below is the property set those tools cover.
+The DMF protocol is built on a set of mathematical invariants that must hold true under all conditions. They are
+checked by two independent systems: the 8 Foundry stateful invariant tests (100,000 runs each at depth 128 under
+the `security` test profile) and 10 Certora Prover checks. The list below is the property set those tools cover
+**for the Base contract**.
+
+The Celo deployment has its own property set, its own tool runs and one structural difference that changes
+invariant 2 below: see [Celo vault invariants](celo-invariants.md) and [The Celo contracts](#the-celo-deployment).
 
 ## 1. Supply ≤ Reserves (Solvency)
 
@@ -57,3 +63,29 @@ The contract exposes an ERC-4626-style **read-only** quote surface — `asset()`
 ## 12. Backing Never Negative
 
 The backing fee component must always be >= 0. With the current fee structure, backing is always positive (15 of 25 bps).
+
+## The Celo deployment
+
+Celo carries two vaults and DmfZap, and its verification ran separately:
+
+- **Certora:** 15 rules, all verified with no violation found. Fourteen complete in seconds; the rule that the
+  share price never falls on a refund needs a 7200 s solver budget and completes in 1838 s — a slowness, not a
+  failure. The rules were shown to bite: deleting one guard makes its own rule fail.
+- **Foundry:** 170 passed, 0 failed, 2 skipped (172 total).
+- **Live fork:** 10 tests against the deployed bytecode and real chain state.
+- **Replay:** every transaction that ever touched the product — 22 blocks, 86 calls — re-executed against the
+  state before its block; the resulting state matched the chain.
+- **DmfZap:** three contract rules verified (owner-only curation, no dangerous target, unlisted venue reverts)
+  plus a links-soundness check. The zap's three value-flow properties are **not** formally proven; they rest on
+  behavioural tests, the live-fork suite and the replay.
+
+Where the Celo invariants differ from the list above:
+
+- **Invariant 2 does not apply as written.** The Celo vaults track `accountedReserves`, and `totalAssets()`
+  returns it. A reserve token sent straight to the vault stays in the token balance without entering the price, so
+  `RESERVE.balanceOf` may exceed `totalAssets()`. The property is that accounting cannot be overstated relative to
+  what the vault actually received through buys — not that a live balance equals a counter.
+- **The commission is shares, not tokens.** Where Base mints dmfUSD to its fee recipients, Celo mints vault shares
+  to `devFeeRecipient` at the pre-call price. Supply still rises by exactly the commission, at the pre-call price.
+- **The cap is per vault:** 5,000 raw XAUt0 (0.005 XAUt0) for dmfGOLD and 20,000,000 raw USDT (20 USDT) for the
+  Celo dmfUSD. The owner cannot change either.

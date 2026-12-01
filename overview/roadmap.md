@@ -1,18 +1,33 @@
 ---
 title: "Development Roadmap"
-description: "Current state of the DMF protocol, upcoming features, and long-term vision."
+description: "What is live on Base and on Celo today, what is still pending, and what is under consideration."
 audience: both
 section: overview
-date: 2026-09-28
+date: 2026-12-01
 ---
 
 # Development Roadmap
 
 ## Where We Are Right Now
 
-DMF is live on Base with a fully functioning mainnet deployment. You can buy dmfUSD with USDC, hold and transfer tokens, and refund back to USDC whenever you want. The core contract is immutable and verified on BaseScan — the source code is public for anyone to inspect.
+DMF is live on two chains.
 
-Right now we're focused on stability, security, and spreading the word. The buy, refund and on-chain reserve paths are live on Base and covered by the contract test suite; no dmfUSD is in circulation yet, so the track record rests on verifiable code and reproducible tests rather than usage volume.
+**Base.** The dmfUSD contract is deployed and immutable, with the source published on BaseScan. You can buy
+dmfUSD with USDC, hold and transfer it, and refund to USDC whenever you want.
+
+**Celo.** Three contracts are deployed on chain ID 42220: dmfGOLD backed by XAUt0, a dmfUSD vault backed by
+USDT, and DmfZap for one-transaction gold buys. Their source is published on Celoscan and the deployed bytecode
+matches a rebuild of the repository. [Celo contracts](../protocol/celo-contracts.md) lists the addresses and what
+each contract does.
+
+Right now the work is stability, security, and distribution. The buy and refund paths are live on both chains and
+covered by the contract test suites, and the Celo deployment additionally has formal verification and a
+transaction replay against live chain state. The track record rests on verifiable code and reproducible tests
+rather than on usage volume. Independent review of the Celo deployment is in progress.
+
+**MiniPay is not live yet.** The DMF app is built to run inside MiniPay and is available at app.dmfam.org, but
+the listing is still pending: DMF does not appear in the MiniPay directory, and dmfam.org shows the Celo route as
+*Coming soon*. Until that changes, app.dmfam.org is the address to use.
 
 ## Under Consideration
 
@@ -23,7 +38,10 @@ Right now we're focused on stability, security, and spreading the word. The buy,
 
 ## Medium-Term Goals
 
-- **Multi-chain presence (non-committal)**: This dmfUSD contract is Base-only, frozen, and is never bridged or wrapped. Any future chain presence would be a separate deployment at a new address, not a change to this contract. No such deployment is committed.
+- **Multi-chain presence**: this is how Celo arrived. The Base contract is frozen and is never bridged or
+  wrapped; the Celo deployment is a separate set of contracts at separate addresses, and no balance moves between
+  the chains. Any further chain would follow the same rule — a new deployment, not a change to an existing
+  contract. No further deployment is committed.
 - **Cross-chain access (non-committal)**: dmfUSD itself does not move between chains. Users who need USDC on Base use the external BlockchainBridge service, then buy on Base. No bridge or wrap of this token is planned as a change to the deployed contract.
 - **Developer tooling**: SDKs and API endpoints to make it even easier for apps to integrate dmfUSD support.
 

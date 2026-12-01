@@ -1,6 +1,6 @@
 ---
 title: Fee Mechanism
-description: "Deterministic 0.25% (capped at $20) buy and refund fee: formula, split, and worked examples."
+description: "The 0.25% buy and refund fee on both deployments: the per-chain cap, the per-chain split, and worked examples for USDC, USDT and XAUt0."
 audience: both
 section: protocol
 order: 3
@@ -13,7 +13,7 @@ DMF uses a deterministic fee model designed to keep accounting simple and streng
 ## Fee caps by deployment
 
 The 0.25% rate is the same everywhere. The cap is expressed in each deployment's own reserve units, so it is a
-different number on each chain. Never state "$20" without saying which deployment it belongs to.
+different number on each chain. Never state a cap in dollars without naming the deployment it belongs to.
 
 | Deployment | Reserve | Cap | Contract read (2026-12-01) |
 |---|---|---|---|
@@ -24,13 +24,16 @@ different number on each chain. Never state "$20" without saying which deploymen
 
 ## Variable Fee (Protocol Fee)
 
-Applied to both buy (mint) and refund (burn) operations on Base.
+Applied to both buy (mint) and refund (burn) operations, on every deployment.
 
-- **Total fee**: 0.25% (25 bps) of the principal amount.
-- **Cap**: $20.00 maximum per transaction.
-- **Split**:
-  - **0.15% (15 bps)** — backing-only fee. Retained as additional USDC backing in the contract. No extra dmfUSD is minted for this portion, which means the backing ratio increases over time.
-  - **0.10% (10 bps)** — Operations fee. Paid according to the contract fee-recipient logic.
+- **Total fee**: 0.25% (25 bps) of the principal amount, in the reserve token.
+- **Cap**: a fixed amount per deployment, in that deployment's reserve units — see the table above.
+- **Split on Base**: 0.15% (15 bps) stays in the contract as additional USDC backing and no dmfUSD is minted for
+  it; 0.10% (10 bps) is the Operations portion, **minted as dmfUSD** to the two fee recipients from USDC that stays
+  in the contract. No USDC is paid out to those addresses.
+- **Split on Celo**: 15/25 of the capped fee stays in the vault as reserve; 10/25 is the Operations commission,
+  **minted as vault shares** to `devFeeRecipient` at the pre-call price. No reserve token leaves the vault for that
+  address.
 
 ### Formula
 
@@ -40,36 +43,73 @@ devFee   = totalFee * DEV_FEE_BPS / TOTAL_FEE_BPS
 backing  = totalFee - devFee
 ```
 
-### Parameters
+### Parameters (Base contract)
 
 | Parameter | Value | Meaning |
 |-----------|-------|---------|
-| `totalFeeBps` | 25 | 0.25% total fee |
-| `maxVariableFeeUsdc` | 20,000,000 | $20 max per transaction |
-| `DEV_FEE_BPS` | 10 | 0.10% Operations portion, equal to 40% of the 0.25% total fee |
+| `TOTAL_FEE_BPS` | 25 | 0.25% total fee |
+| `DEV_FEE_BPS` | 10 | 0.10% Operations portion, equal to 40% of the total fee |
+| `MAX_VARIABLE_FEE_USDC` | 20,000,000 | 20 USDC at 6 decimals |
+
+The Celo vaults carry the same rate with the same 10/25 split and their own caps (5,000 raw XAUt0,
+20,000,000 raw USDT); the parameter names there are `feeCap()` rather than `MAX_VARIABLE_FEE_USDC`.
 
 ### Allocation
 
-- **60%** of the total fee, equal to 0.15% of the transaction amount, stays in the contract as excess backing and increases the backing ratio.
-- **40%** of the total fee, equal to 0.10% of the transaction amount, goes to Operations according to the contract fee-recipient logic.
+- **Base:** 60% of the total fee (0.15% of the transaction) stays as excess USDC backing and raises the ratio;
+  40% (0.10%) is minted as dmfUSD to Operations.
+- **Celo:** 60% of the capped fee (15/25) stays in the vault as reserve; 40% (10/25) is minted as vault shares to
+  `devFeeRecipient`. The share count is priced at the pre-call backing-per-share, so the mint does not move the
+  price the caller receives.
 
 ## Cross-Chain Integration Notes
 
-For direct buy/refund flows, the standard 0.25% variable fee, capped at $20, applies. Multi-chain route costs should be taken from live app/API quotes and described generically.
+For direct buy and refund flows the 0.25% fee applies, capped in that deployment's reserve units. The cap is
+**not** the same number on every chain, so an integration that hard-codes one is wrong on the others. Route costs
+for a swap or a bridge happen outside DMF and must be taken from the live quote of the service performing them.
 
-## Worked Examples
+The fee is also calculated in the reserve token, not in US dollars: on the gold vault it is XAUt0, so the dollar
+value of the cap moves with the gold price.
+
+## Worked Examples — Base dmfUSD (USDC)
 
 | Buy/Sell Amount | Fee (0.25%) | Capped? | Operations (40%) | Backing (60%) | Net Received |
 |----------------|-------------|---------|------------------|---------------|--------------|
-| $10 | $0.025 | No | $0.010 | $0.015 | 9.975 dmfUSD |
-| $100 | $0.25 | No | $0.10 | $0.15 | 99.75 dmfUSD |
-| $1,000 | $2.50 | No | $1.00 | $1.50 | 997.50 dmfUSD |
-| $10,000 | $20.00 | Yes ($20 cap) | $8.00 | $12.00 | 9,980 dmfUSD |
-| $100,000 | $20.00 | Yes ($20 cap) | $8.00 | $12.00 | 99,980 dmfUSD |
+| 10 USDC | 0.025 | no | 0.010 | 0.015 | 9.975 dmfUSD |
+| 100 USDC | 0.25 | no | 0.10 | 0.15 | 99.75 dmfUSD |
+| 1,000 USDC | 2.50 | no | 1.00 | 1.50 | 997.50 dmfUSD |
+| 10,000 USDC | 20.00 | yes, at the cap | 8.00 | 12.00 | 9,980 dmfUSD |
+| 100,000 USDC | 20.00 | yes | 8.00 | 12.00 | 99,980 dmfUSD |
+
+## Worked Examples — Celo
+
+Dollar vault (USDT, cap 20 USDT — binds at 8,000):
+
+| Principal (USDT) | Fee (0.25%) | Capped? | Commission (10/25) | Retained (15/25) |
+|---|---|---|---|---|
+| 100 | 0.25 | no | 0.10 | 0.15 |
+| 8,000 | 20.00 | at the cap | 8.00 | 12.00 |
+| 100,000 | 20.00 | yes | 8.00 | 12.00 |
+
+Gold vault (XAUt0, cap 0.005 XAUt0 — binds at 2 XAUt0):
+
+| Principal (XAUt0) | Fee (0.25%) | Capped? | Commission (10/25) | Retained (15/25) |
+|---|---|---|---|---|
+| 0.5 | 0.00125 | no | 0.0005 | 0.00075 |
+| 2 | 0.005 | at the cap | 0.002 | 0.003 |
+| 10 | 0.005 | yes | 0.002 | 0.003 |
+
+Below a principal of 400 atoms (0.0004 USDT, or 0.0004 XAUt0) the fee rounds down to zero. The commission column
+is minted as vault shares to `devFeeRecipient`, not paid out in the reserve token, and it is priced at the
+pre-call backing-per-share.
 
 ## Why This Matters
 
-- The backing ratio is exactly 1.0 before the first buy (no supply, no reserve) and above 1.0 from the first buy onward: the 0.15% backing share stays in the contract as USDC, while the 0.10% operations share is minted as dmfUSD, so backing-per-token rises on every buy and every refund.
+- The backing ratio is exactly 1.0 before the first buy (no supply, no reserve) and above 1.0 from the first buy
+  onward: the retained share stays in the contract as reserve, while the Operations share is minted as dmfUSD on
+  Base and as vault shares on Celo — both priced at the pre-call ratio, so backing-per-token rises on every buy and
+  every refund.
 - As more users trade, the backing ratio increases.
-- The $20 cap protects large transactors from disproportionate fees.
-- Operations fees follow the contract fee-recipient logic, while the backing portion stays as USDC reserve. This split is a structural invariant verified by testing and formal verification.
+- The cap protects large transactors from disproportionate fees, and it is denominated per deployment so the same
+  protection holds in gold as well as in dollars.
+- The split is a structural invariant, verified by testing and by formal verification on both deployments.

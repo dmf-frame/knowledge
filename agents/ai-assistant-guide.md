@@ -25,7 +25,7 @@ if (typeof document !== 'undefined' && document.modelContext?.registerTool) {
 
 ## Protocol Understanding
 
-DMF is the Digital Monetary Framework on Base. The current user-facing asset on Base is dmfUSD.
+DMF is the Digital Monetary Framework. It runs on Base and on Celo, as two separate deployments.
 
 dmfUSD on Base is a fully backed digital token. It is backed by USDC held in the dmfUSD contract. The backing-per-token can grow over time as fees accumulate. A separate deployment on Celo issues dmfGOLD, backed by XAUt0, and its own dmfUSD, backed by USDT. A balance does not move between the chains inside either app. See [Celo and MiniPay](../overview/celo-and-minipay.md).
 
@@ -51,7 +51,7 @@ The backing source is the live USDC balance of the dmfUSD contract. The support 
 
 Direct buy/refund:
 
-- Total fee: 0.25%, capped at $20.
+- Total fee: 0.25%, capped per deployment: 20 USDC on Base, 20 USDT and 0.005 XAUt0 on Celo.
 - Backing portion: 0.15%.
 - Operations portion: 0.10%.
 - Split of total fee: 60% backing, 40% Operations.
@@ -81,11 +81,25 @@ Multi-chain swap/support context:
 
 For failed user flows, check:
 
-- network is Base,
+- the wallet is on the right network for the asset asked about (Base 8453, Celo 42220 — they are not
+  interchangeable),
 - wallet connected,
 - sufficient balance,
 - token allowance,
 - route still valid,
 - transaction was confirmed or rejected in wallet.
 
-Do not diagnose current dmfUSD failures as oracle staleness, liquidation, collateral-ratio, or debt-position problems.
+Do not diagnose failures as oracle staleness, liquidation, collateral-ratio, or debt-position problems — no
+deployment has any of those.
+
+## Chain discipline
+
+Two rules follow from DMF running on two chains, and both are broken easily:
+
+1. **Never answer a Celo question with Base facts, or the reverse.** The chains share token names and nothing else.
+   dmfUSD exists at two different addresses on two chains; the reserves are USDC on Base, USDT and XAUt0 on Celo.
+2. **State which deployment a number belongs to.** "The fee is capped at 20" is an incomplete answer; "20 USDC on
+   Base, 20 USDT on the Celo dollar vault, 0.005 XAUt0 on the gold vault" is the answer.
+
+MiniPay is a third case: DMF is built to run inside it but is **not listed yet**, so an availability question gets
+"not in MiniPay yet; the app runs at app.dmfam.org", never "yes".
