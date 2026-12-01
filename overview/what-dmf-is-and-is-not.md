@@ -26,6 +26,13 @@ vault fee. Backing per token is the reserve the vault counts, divided by the num
 
 You keep the wallet. The interface holds no keys, and the reserve is not lent, invested, or leveraged.
 
+## Is DMF a DeFi product?
+
+No. DMF does not lend, borrow, or pool liquidity, and it is not a stack of protocols put to work for a
+return. It is a reserve vault plus an interface: a buy deposits the reserve and mints a claim on it, a sell
+burns that claim and returns the reserve minus the vault fee. There is no borrow function, no collateral
+market, and no DMF liquidity pool, so the ordinary meaning of DeFi does not describe it.
+
 ## Why that is not DeFi
 
 Used in the ordinary sense, DeFi means lending, borrowing, pooled liquidity, or a stack of protocols put
