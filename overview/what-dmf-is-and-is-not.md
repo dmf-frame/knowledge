@@ -47,25 +47,27 @@ to work for a return. DMF does something narrower: it holds a reserve and issues
 The fee is the vault's own charge: 0.25% per buy or sell, capped per deployment — 20 USDC on Base, 20
 USDT for Celo dmfUSD, 0.005 XAUt0 for Celo dmfGOLD. Of that fee, 60% (0.15%) stays in the vault as
 additional backing and **mints no tokens** for that portion; the remaining 40% (0.10%) is the Operations
-portion, paid according to the contract's fee-recipient logic. See `protocol/fee-mechanism.md`.
+commission, which on Celo is minted as vault shares to the fee recipient at the pre-call price — no
+reserve is paid out of the vault. See `protocol/fee-mechanism.md`.
 
-## The swap venue on Celo, disclosed
+## On Celo, gold purchases can use one extra contract
 
-A gold purchase on Celo can be made in one transaction through `DmfZap`
-(`0x4e9136906265175d0f8167F7f2Ee92Ea4EE1Aa9e`), a DMF convenience contract wired to the dmfGOLD vault.
+On Celo, a gold purchase can use one extra DMF contract, so it is named here. DmfZap
+(`0x4e9136906265175d0f8167F7f2Ee92Ea4EE1Aa9e`) buys the vault shares in a single transaction.
 
-The zap swaps the caller's token through an external venue and then mints shares into the vault. Three
-things are worth stating plainly:
+- If you pay with the reserve token, it sends that token straight to the vault.
+- If you pay with another token, it sends that token to a swap venue and forwards the reserve it receives
+  on to the vault.
+- The shares are transferred to you, and any of your payment the swap does not use is returned to you.
+- DmfZap keeps no balance of its own.
 
-- The venue is not operated by DMF, and DMF runs no pool for it.
-- Which venues the zap may route through is curated on-chain via `setVenue(venue, allowed)`; a target that
-  is not curated reverts with `VenueNotAllowed`, and the reserve, the zap, the vault and the zero address
-  cannot be curated at all.
-- The zap keeps nothing. Shares go to the caller, and the call reverts unless it delivers the caller's
-  stated `minShares`.
+The venue has to be on the contract's allow-list, which the owner sets with `setVenue`. An unlisted venue
+makes the transaction revert. The transaction also reverts if the swap returns less reserve than you
+required, or if the vault mints fewer shares than you required. A payment token that delivers less than its
+stated amount is rejected too, rather than silently priced lower.
 
-A bridge or swap on another website is likewise not DMF. Using one of those tools to obtain the reserve
-asset does not turn the vault into a lending market or a multi-protocol platform.
+DMF does not run those venues, and DMF does not run a liquidity pool. A bridge or a swap you open on
+another website is a separate service: it is not this vault, and it is not DmfZap.
 
 ## What this page does not say
 
