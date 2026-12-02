@@ -31,7 +31,7 @@ repo at `app/dmftokens/` (dmfUSD.sol + test/*.t.sol).
 ## Navigation Reference
 | Task | Files to Reference |
 |------|-------------------|
-| Answer protocol questions | `overview/what-is-dmf.md`, `overview/key-concepts.md`, `protocol/addresses.md` |
+| Answer protocol questions | `overview/what-dmf-is-and-is-not.md`, `overview/key-concepts.md`, `protocol/addresses.md` |
 | Help with buy/refund | `agents/CLAUDE.md`, `protocol/fee-mechanism.md`, `protocol/invariants.md` |
 | Security review | `security/threat-model.md`, `security/audit-summary.md`, `agents/prompts/security-guidelines.md` |
 | Code review | `agents/prompts/code-review.md` (matches dmfUSD.sol: buy/refund, no DMFEngine) |

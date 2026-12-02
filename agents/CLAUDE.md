@@ -10,7 +10,7 @@ order: 2
 
 ## Overview
 
-DMF is the Digital Monetary Framework on Base. The current public asset is dmfUSD, a fully backed digital token backed by USDC held in the dmfUSD smart contract.
+DMF is the Digital Monetary Framework on Base. The current public asset on Base is dmfUSD, a fully backed digital token backed by USDC held in the dmfUSD smart contract. A separate deployment on Celo mainnet issues dmfGOLD, backed by XAUt0, and its own dmfUSD, backed by USDT. Those contracts are not the Base dmfUSD contract, and a balance does not move between the chains inside either app. See [Celo and MiniPay](../overview/celo-and-minipay.md).
 
 dmfUSD is not a stablecoin. It has no peg mechanism, no oracle, no debt positions, no collateral-ratio liquidation system, and no lending market.
 
