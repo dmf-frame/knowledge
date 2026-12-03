@@ -19,9 +19,13 @@ DMF is a reserve vault and a wallet interface for that vault. Each vault holds o
 
 | Deployment | Vault | Reserve |
 |---|---|---|
-| Celo | dmfGOLD | XAUt0 (Tether Gold) |
+| Celo | dmfGOLD | XAUt0 (Tether Gold on Celo) |
 | Celo | dmfUSD | USDT (Tether USD) |
 | Base | dmfUSD | USDC |
+
+XAUt0 is the chain-interoperable version of XAU₮. Tether's own note (2 February 2026) states that XAUt0
+is **not issued by Tether** and that it is available in Mini Apps through a third party. MiniPay lists it
+as "Tether Gold on Celo". USDT, by contrast, is issued by Tether.
 
 A buy deposits that reserve and mints tokens. A sell burns tokens and sends the reserve back, minus the
 vault fee. Backing per token is the reserve the vault counts, divided by the number of tokens issued.

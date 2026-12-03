@@ -74,5 +74,5 @@ Check the source on BaseScan for Base and on Celoscan for Celo — no upgradeabl
 ## Non-Custodial
 
 DMF is non-custodial through and through. You hold your dmfUSD in your own wallet, and the USDC reserve is held by the smart contract itself — not by any company, team, or individual. There's no KYC, no whitelist, no approval process, and no DMF key that can freeze your balance, block a refund, or move the reserve. The protocol treats everyone equally and never plays gatekeeper. The dependencies that remain are the ones every on-chain asset has: the host network, and the issuer of the
-reserve token — Circle for USDC on Base, Tether for USDT and XAUt0 on Celo — each of which can blacklist an
-address at its own token contract. Inside DMF there is no issuer, admin, or counterparty that can refuse to pay you — the code is the only counterparty.
+reserve token — Circle for USDC on Base, Tether for USDT on Celo, and whoever provides XAUt0 (which
+Tether states it does not issue) — any of which can act against an address at its token contract. Inside DMF there is no issuer, admin, or counterparty that can refuse to pay you — the code is the only counterparty.

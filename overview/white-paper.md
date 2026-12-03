@@ -89,7 +89,7 @@ Base is not the only deployment. Two vaults run on Celo mainnet (chain ID 42220)
 
 | Vault | Reserve | Address |
 |---|---|---|
-| dmfGOLD | XAUt0 (Tether Gold) | 0xcD9Ec61ddcF49510865751F4228b2F78B04EaaEf |
+| dmfGOLD | XAUt0 (Tether Gold on Celo) | 0xcD9Ec61ddcF49510865751F4228b2F78B04EaaEf |
 | dmfUSD | USDT (Tether USD) | 0x332df3474c68353cbE1eCa57D5418B34cbBC17F0 |
 
 The mechanics are the same: a buy deposits the reserve and mints shares, a refund burns shares and returns the reserve minus the fee. Both tokens and both reserves use 6 decimals on this chain.

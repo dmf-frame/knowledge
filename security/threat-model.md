@@ -72,10 +72,12 @@ Users approving malicious contracts to spend dmfUSD or USDC could lose funds.
 
 The Celo deployment carries everything above, with the reserve-asset dependency changed and three surfaces of its own.
 
-### Two reserve issuers, not one
+### Two reserve assets, two sets of controls
 
-dmfGOLD is backed by XAUt0 and the Celo dmfUSD by USDT, both issued by Tether. A freezes, a depeg or an issuer
-failure in either asset is a direct hit on that vault. This is reserve-asset risk of the same class as USDC on Base,
+dmfGOLD is backed by XAUt0 and the Celo dmfUSD by USDT. USDT is issued by Tether; XAUt0 is not — it is the
+chain-interoperable version of XAU₮, and a third party makes it available in Mini Apps, so its controls sit
+with that provider and with the issuer of the underlying gold token. A freeze, a depeg or an issuer failure
+in either asset is a direct hit on that vault. This is reserve-asset risk of the same class as USDC on Base,
 and DMF adds no leverage or debt on top of it.
 
 ### Gold price risk
