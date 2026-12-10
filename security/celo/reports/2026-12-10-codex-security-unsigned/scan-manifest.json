@@ -1,0 +1,124 @@
+{
+  "documentType": "codex-security.scan-manifest",
+  "scan": {
+    "artifacts": [
+      {
+        "mediaType": "application/json",
+        "path": "findings.json",
+        "sha256": "54ff175867136fb646fd61262059128938ea1212f34191cebdb3fdedfc844194"
+      }
+    ],
+    "completedAt": "2026-12-10T01:57:17.438492Z",
+    "findingsRef": "findings.json",
+    "id": "b1ff2bb5-5914-4b4c-9354-c04a6091c04a",
+    "mode": "scoped_path",
+    "preservedCheckpointHeads": {
+      ".": "checkpoint-heads/7a2b47d35a2302360017cd71b58bf2a3a2917e9c1534a6cc9534b4e0fba1a4f4.json"
+    },
+    "preservedSources": {
+      "checkpoint-heads/7a2b47d35a2302360017cd71b58bf2a3a2917e9c1534a6cc9534b4e0fba1a4f4.json": "7a2b47d35a2302360017cd71b58bf2a3a2917e9c1534a6cc9534b4e0fba1a4f4",
+      "checkpoints/2278f563dfbe7af37f7942dacf5cde296164df0a6f3d3819181ffa2d44849ad7.json": "78daf69006627ca3bda18b80555d0a7afcf813058c3b3d7eed136ef68ea18151",
+      "checkpoints/2a52c1649812854a0ffacc166899cb4e3db581889932123652ca326db31289c4.json": "41fe5d19ad5a8fa2e40dbf01d934b4447c36244c183b2b88c91583951978ae2f",
+      "checkpoints/386e01f863c8cabb15d52ea537fd6cdddba294e1016e7c1ef5653488d53dc0d3.json": "386e01f863c8cabb15d52ea537fd6cdddba294e1016e7c1ef5653488d53dc0d3",
+      "checkpoints/49ec1f1ddd199f45d1140bb02a6d5d42a45a00db3724a95cc82d0d40c13b5556.json": "49ec1f1ddd199f45d1140bb02a6d5d42a45a00db3724a95cc82d0d40c13b5556",
+      "checkpoints/58ee9c7af1ea0eae710c13daa7cebb97cba17fe707e6cd6ff249bbd846a1b99a.json": "23460bbb30d99e10278c56e027d64ad90bee04a4023a59692cb95869b812061c",
+      "checkpoints/5fbdef621e5234163daf15e3cf435ed38d59258ba1f1abf4a3e48fa52abc1720.json": "66903e5b480b76ba15ee537c8f44a55df66a5d8cef0eed74de449ec313106cd4",
+      "checkpoints/76c63c1a8b501c0f71bfa25d0ce09e5364a13a87b8a6b923f3c518479cb6e237.json": "972371f4bd393a2aaf083729d6e735c134d223be82162e976f02c444a3235371",
+      "checkpoints/b688fad72eb907ee32ef27cf505617180e5be22b8aea023cc7a34a84a119612b.json": "b688fad72eb907ee32ef27cf505617180e5be22b8aea023cc7a34a84a119612b",
+      "checkpoints/c053e15ee85f69f238b1c8aec8a47e9855ee46cf8cf80f9658cd33f27c88c384.json": "7b6ec3db91bc22eb253b73c3e6d7e4bef06ae3d02a3770fbebcd1fa685932cc5",
+      "checkpoints/c272d49ce69a1520455ee4e356e6e66595711fe0d34ddd94d29ef196bddff2ce.json": "2baf8377b5997a5c114e2fe40200e4872e63ab93cf4607c8a1e599497ad5b071",
+      "checkpoints/c29100b72a1adc27786c4fb63af718527c9bb2f01af1a8fdb76279e9cfc1b6c4.json": "c29100b72a1adc27786c4fb63af718527c9bb2f01af1a8fdb76279e9cfc1b6c4",
+      "checkpoints/cf8b5f14efcad84eec4cb9ea046b2110ecd43aae804dbc85a54e247d438d9aa0.json": "cf8b5f14efcad84eec4cb9ea046b2110ecd43aae804dbc85a54e247d438d9aa0",
+      "checkpoints/daf8a3d64f45601a8a0ab209da5d83197db3110f85974cef28f3aaedc98cba46.json": "daf8a3d64f45601a8a0ab209da5d83197db3110f85974cef28f3aaedc98cba46",
+      "checkpoints/fc6d23ed307f10054e3b6a21ad2e92649c899b13bdb8b6951e5a87d098ffde02.json": "fc6d23ed307f10054e3b6a21ad2e92649c899b13bdb8b6951e5a87d098ffde02",
+      "source-order/5dffe65a6c4be9fe889446f167c60072208e793111e4ce9057ce780db6a20492.json": "5dffe65a6c4be9fe889446f167c60072208e793111e4ce9057ce780db6a20492"
+    },
+    "producer": {
+      "name": "codex-security-plugin",
+      "version": "0.1.95"
+    },
+    "review": {
+      "excludedPaths": [
+        "Third-party reserve-token issuer behavior",
+        "External DEX/aggregator internal behavior",
+        "Third-party reserve-token issuer behavior",
+        "External DEX/aggregator internal behavior"
+      ]
+    },
+    "scope": {
+      "artifactsReviewed": [
+        "All 92 non-ignored scoped repository paths in the hosted scope inventory",
+        "Inherited root SECURITY.md",
+        "Production contracts, deployment scripts, tests, formal artifacts, CI, and retained audit evidence"
+      ],
+      "excludePaths": [],
+      "includePaths": [
+        ".github/workflows/ci.yml",
+        "DAYBREAK.md",
+        "audit/2026-11-28-codex-pr-7-8",
+        "audit/2026-11-defence-factory/BRIEF.md",
+        "audit/2026-11-defence-factory/EVIDENCE.md",
+        "audit/2026-11-defence-factory/slither.txt",
+        "audit/2026-12-05-dmf-celo-security-assessment.md",
+        "contracts/certora",
+        "contracts/foundry.toml",
+        "contracts/remappings.txt",
+        "contracts/script",
+        "contracts/scripts/check-reserve-sites.py",
+        "contracts/src",
+        "contracts/test"
+      ],
+      "limitations": [
+        "Current on-chain state was not independently queried; dated repository evidence says the named vaults have a 1,000-share dead tail and the named zap is router-only and owner-renounced.",
+        "The current MiniPay application transaction builder is outside the authorized inventory, so use of meaningful minShares protection could not be verified.",
+        "Third-party reserve-token issuer powers and external DEX/aggregator internals are explicitly excluded by SECURITY.md."
+      ],
+      "runtimeStatus": "Static offline review only; no builds, tests, scripts, application code, chain calls, or external services were executed.",
+      "summary": "Standard offline security review of all 92 paths resolved by the registered hosted scope inventory.",
+      "validationMode": "Independent baseline audit, focused source-to-sink investigation, and independent candidate validation under the supplied severity rubric."
+    },
+    "startedAt": "2026-12-10T01:40:46.132097Z",
+    "status": "completed",
+    "target": {
+      "displayName": "celo-minipay",
+      "kind": "git_revision",
+      "revision": "bb0316036760a920bef23e8a82bf92831e664571",
+      "targetId": "target_sha256_8623b5fb08de38e5d33b6c08a636373aeba4a3bd8b484f4f70e53bdaf5d085c0"
+    },
+    "threatModel": {
+      "assets": [
+        "Reserve tokens held by each vault and the invariant that accountedReserves remains covered by actual reserve balances (contracts/src/dmfGOLD.sol:69-78,237-260,288-317).",
+        "User share ownership and fair conversion between reserve assets and shares across buy, burn, and refund operations (contracts/src/dmfGOLD.sol:153-207,288-367).",
+        "Caller tokens temporarily held by DmfZap and any tokens previously donated to the zap (contracts/src/DmfZap.sol:138-199).",
+        "The zap owner authority to curate venueAllowed and deployment authority/configuration for vault, owner, commission recipient, reserve, fee cap, and seed (contracts/src/DmfZap.sol:62-135; contracts/src/DeployGuards.sol:41-116)."
+      ],
+      "assumptions": [
+        "The review is limited to the registered 92-file inventory; supporting policy is repository-root SECURITY.md.",
+        "OpenZeppelin imports and external token/router implementations are supporting dependencies, not independently in scope. Source-backed consequences of their documented interfaces remain reviewable.",
+        "Deployment-specific claims require evidence. Source-level public-contract vulnerabilities remain relevant even if named historical deployments are documented as seeded or owner-renounced.",
+        "Formal specs, tests, and retained audit documents are counterevidence and intent records, not proof that current source enforces a property unless their assertions match the production path."
+      ],
+      "attackerCapabilities": [
+        "An unauthenticated ordinary address can be the first vault buyer, transfer or burn its own shares, refund to an arbitrary recipient, donate tokens directly to contracts, reorder transactions, and call zapAndMint with arbitrary calldata for an allowlisted venue.",
+        "An ordinary address cannot call onlyOwner setters without the owner key, burn another holder's shares, sweep arbitrary vault balances, change immutable reserve/vault addresses, or add a zap venue.",
+        "A compromised or malicious zap owner can curate dangerous venues; that is a distinct privileged prerequisite and must not be attributed to an ordinary caller.",
+        "Potential gains include unfair shares or reserve extraction from later depositors, consumption of another party's zap-held donation, or disruption of routed buys if an expected control is absent."
+      ],
+      "origin": "generated",
+      "securityObjectives": [
+        "Backing per share must not decrease through supported state transitions, accounted reserve must never exceed real reserve held, and redemption must not pay more than the caller's gross claim or vault balance.",
+        "Zero/low-supply initialization and subsequent burn/refund transitions must not let an early user manipulate the exchange rate to capture value from a later buyer.",
+        "DmfZap must spend only the current caller's tokens, call only curated venues, limit and revoke venue allowances, credit only reserve that arrived during the call, enforce both reserve and share minimums, and never transfer prior donations to the current caller.",
+        "Mainnet launchers must refuse to expose an unseeded vault or an unusable zap, and should keep commission-bearing and owner authority keys distinct unless explicitly overridden."
+      ],
+      "summary": "The scoped product is a pair of immutable Celo reserve-backed ERC-20 share vaults plus an optional DmfZap. Any address can call vault buy, burn, refund, and zap mint paths. dmfGOLD prices mint and refund operations from tracked accountedReserves and totalSupply (contracts/src/dmfGOLD.sol:153-349); DmfZap pulls caller tokens, grants a single-call allowance to an owner-curated venue, measures reserve-token arrival, deposits that reserve into the vault, and forwards minted shares (contracts/src/DmfZap.sol:138-199). Deployment scripts and DeployGuards are intended to require a permanent dead-address seed before exposing a mainnet buy path and to separate owner and commission keys (contracts/src/DeployGuards.sol:41-116).",
+      "trustBoundaries": [
+        "An ordinary external address controls reserveAmount, tokenAmount, refund recipient, zap tokenIn/amount/minimums/venue/swapData, and transaction ordering; nonReentrant guards, exact balance deltas, ownership of burned shares, slippage floors, and reserve accounting are expected to constrain that input (contracts/src/dmfGOLD.sol:161-317; contracts/src/DmfZap.sol:147-215).",
+        "The vault trusts its immutable six-decimal RESERVE contract to implement ERC-20 behavior; SECURITY.md excludes third-party issuer powers, while source rejects short incoming credit and checks real balance before payout (contracts/src/dmfGOLD.sol:113-132,237-247,304-317).",
+        "The zap owner can add or remove venues. Untrusted callers may supply arbitrary calldata only to a currently allowed venue; the contract temporarily approves exactly amountIn and clears that allowance after the call (contracts/src/DmfZap.sol:100-115,163-173).",
+        "Deployment operators choose mainnet addresses and whether to expose the buy path. DeployGuards is expected to reject missing venues, non-contract venues, unseeded vaults, and accidental owner/dev key reuse (contracts/src/DeployGuards.sol:41-116)."
+      ]
+    }
+  },
+  "schemaVersion": "1.0"
+}

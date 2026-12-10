@@ -25,6 +25,7 @@ https://raw.githubusercontent.com/dmf-frame/knowledge/main/security/audit-summar
 https://raw.githubusercontent.com/dmf-frame/knowledge/main/security/invariants-testing.md
 https://raw.githubusercontent.com/dmf-frame/knowledge/main/security/certora-verification.md
 https://raw.githubusercontent.com/dmf-frame/knowledge/main/security/threat-model.md
+https://raw.githubusercontent.com/dmf-frame/knowledge/main/security/celo/README.md
 https://raw.githubusercontent.com/dmf-frame/knowledge/main/reference/chain-config.md
 https://raw.githubusercontent.com/dmf-frame/knowledge/main/reference/comparison/vs-traditional-stablecoins.md
 https://raw.githubusercontent.com/dmf-frame/knowledge/main/reference/comparison/backed-token-models.md

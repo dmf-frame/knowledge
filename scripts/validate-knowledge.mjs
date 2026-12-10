@@ -27,12 +27,19 @@ const VALID_SECTIONS = [
 const ROOT_EXEMPT = ['README.md', 'index.md', 'CONTRIBUTING.md'];
 const MAX_FILE_SIZE = 50 * 1024; // 50KB
 const EXCLUDED_DIRS = ['node_modules', '.git', '.env'];
+// Verbatim third-party artifacts, published byte-for-byte. They are evidence, not KB pages:
+// they carry no frontmatter, they may exceed the page size limit, and their own relative
+// links point at the scanner's files. Editing any of that would break the SHA256SUMS they
+// are published with, so the checks below skip them entirely.
+const ARTIFACT_DIRS = ['security/celo/reports'];
 
 const errors = [];
 const warnings = [];
 
 function isExcluded(filePath) {
-  return EXCLUDED_DIRS.some(d => filePath.includes(path.sep + d + path.sep));
+  if (EXCLUDED_DIRS.some(d => filePath.includes(path.sep + d + path.sep))) return true;
+  const rel = path.relative(KB_ROOT, filePath).split(path.sep).join('/');
+  return ARTIFACT_DIRS.some(d => rel === d || rel.startsWith(d + '/'));
 }
 
 function unquote(value) {

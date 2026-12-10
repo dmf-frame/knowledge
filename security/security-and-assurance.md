@@ -161,4 +161,4 @@ Certora on the deployed vault source: 15 rules, all verified, no violation found
 - Live-fork: 10 tests against the deployed bytecode and real chain state
 - Replay: 22 blocks, 86 calls, each re-executed against the state before its block, with the resulting state matched to the chain
 
-Status: self-verified to this standard. Independent review is in progress, and this page will say so until that review is complete rather than implying it has happened.
+Status: self-verified to this standard. Two rounds of an independent AI source review now exist — OpenAI DayBreak (Codex Security) on 2026-12-08 and a retest on 2026-12-10 — and both reports are published verbatim, with DMF's triage of each, in [the Celo review record](celo/README.md). That review is unsigned and no firm has signed a certified audit, so this page says review rather than audit and will keep saying so until a signed report exists.
