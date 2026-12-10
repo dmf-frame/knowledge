@@ -143,25 +143,30 @@ listed with its limits, because a proof that is quiet about what it does not cov
 
 ## 6. Integrity of the published documents
 
-Both rounds are published verbatim beside this page, with the scanner's own hashes. To check that nothing
-was edited:
+Both deliveries are published beside this page as archives, exactly as received, each holding the report,
+the machine-readable findings, the scan manifest, the scan bundle and the scanner's own `SHA256SUMS`. To
+check that nothing was edited:
 
 ```console
-cd security/celo/reports/2026-12-10-codex-security-unsigned
-sha256sum -c SHA256SUMS
+cd security/celo/reports
+sha256sum -c SHA256SUMS.txt                    # the archives against this repository
+
+unzip -q 2026-12-10-codex-security-unsigned.zip -d /tmp/daybreak-1210
+cd /tmp/daybreak-1210 && sha256sum -c SHA256SUMS   # the files inside, against the scanner's manifest
 ```
 
-Repeat it in the 2026-12-08 directory. Every file was copied byte-for-byte from the private repository, and
-the copies were verified against their originals on 2026-12-10.
+- [2026-12-08 delivery](reports/2026-12-08-codex-security-unsigned.zip)
+- [2026-12-10 retest delivery](reports/2026-12-10-codex-security-unsigned.zip)
+- [DMF's triage of both rounds](reports/triage.zip)
 
-- [2026-12-08 report](reports/2026-12-08-codex-security-unsigned/report.md), with
-  [DMF's triage](reports/triage-2026-12-08-codex-security.md)
-- [2026-12-10 retest](reports/2026-12-10-codex-security-unsigned/report.md), with
-  [DMF's triage](reports/triage-2026-12-10-codex-security.md)
+Every file inside was copied byte-for-byte from the private repository and verified against its original
+on 2026-12-10. The raw material is left exactly as received, so this document can be checked against the
+originals rather than believed.
 
-The raw material is deliberately left exactly as received — full reports, machine-readable findings, the
-scan bundles and both triages — so that this document can be checked against the originals rather than
-believed.
+It is kept in archives rather than as loose markdown for a plain reason: the site's support assistant
+indexes every markdown file in this repository, and scanner output should not become something a retail
+user can prompt out of a chat window. The readable account is this page; the evidence is one download
+away.
 
 For the rest of the verification record — Certora, invariants, the live-fork and replay runs — see
 [Security and Assurance](../security-and-assurance.md).
