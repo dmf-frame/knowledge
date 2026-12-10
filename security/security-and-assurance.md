@@ -157,7 +157,7 @@ The Celo vaults and DmfZap are separate contracts, so they carry their own verif
 
 Certora on the deployed vault source: 15 rules, all verified, no violation found. Fourteen complete in seconds; price_never_falls_on_refund needs a solver budget of 7200 seconds and completes in 1838. That is a slowness, not a failure. Deleting one guard makes its own rule fail, so a green result is not vacuous.
 
-- Foundry: 170 passed, 0 failed, 2 skipped (172 total)
+- Foundry: 190 passed, 0 failed, 3 skipped on forge 1.5.1 (2026-12-10, after PR #14); CI's forge 1.10.1 prints four fewer because it counts five invariant suites once
 - Live-fork: 10 tests against the deployed bytecode and real chain state
 - Replay: 22 blocks, 86 calls, each re-executed against the state before its block, with the resulting state matched to the chain
 

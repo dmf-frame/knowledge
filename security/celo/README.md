@@ -1,78 +1,173 @@
 ---
-title: Celo security reviews, Daybreak 2026-12-08 and 2026-12-10
-description: "Two OpenAI Daybreak (Codex Security) source reviews of the Celo vaults and DmfZap, published verbatim with DMF's triage of each, and what stands after them."
+title: Celo security review, findings and verification record
+description: "The independent AI source review of the Celo vaults and DmfZap, its four findings, what was verified against the live contracts, and what remains open."
 audience: both
 section: security
 order: 2
 date: 2026-12-10
 ---
 
-# Celo security reviews, Daybreak 2026-12-08 and 2026-12-10
+# Celo security review, findings and verification record
 
-The Celo contracts — `dmfGOLD`, `dmfUSD` and `DmfZap` — were put through two rounds of an OpenAI
-DayBreak (Codex Security) source review: one on 2026-12-08 and a retest on 2026-12-10. Both are
-published here exactly as they were received, together with DMF's own triage of each round, so that
-anyone assessing the deployment can read the original documents rather than a summary of them.
+**Document type: independent AI source review.** This is not a certified audit. No firm reviewed this
+code under an engagement letter, no signature exists on any of it, and the reviewer — OpenAI's DayBreak
+product, through Codex Security — cannot issue one. The word audit is not used for it anywhere in this
+record, on purpose.
 
-## What these documents are, and what they are not
+What follows is written for someone assessing the Celo deployment: what was reviewed, what was found,
+what we proved about it ourselves, and what is still open. The original documents are published verbatim
+beside this page, so nothing here has to be taken on trust.
 
-They are an **independent AI source review, unsigned and offline**. The model read the contracts; it did
-not run the test suite, it did not read chain state, and it did not sign anything. No firm reviewed this
-code under an engagement letter, and no signed report exists — DayBreak is a defender product and cannot
-issue one, which is why this page does not use the word audit for it.
+## 1. Summary
 
-A certified external audit, with a named firm's signature, is a separate step that has not happened.
-Material prepared for such an engagement stays in DMF's private repository until a firm is engaged.
+Two rounds of an independent AI source review were run over the Celo contracts — `dmfGOLD`, `dmfUSD` and
+`DmfZap` — on Celo mainnet (chain 42220). The first ran on 2026-12-08 and returned three findings: one
+high, two medium. The retest on 2026-12-10 repeated the high and one medium, dropped the second medium
+because it had been fixed, and raised one new low finding.
 
-## Findings
+| Round | Findings | Notes |
+|---|---|---|
+| 2026-12-08 | DF-1 high, DF-2 medium, DF-3 medium | Unsigned, offline source review |
+| 2026-12-10 retest | DF-1 and DF-2 repeated, DF-3 absent, DF-4 low new | The fix for DF-3 is cited as a control |
 
-| ID | Severity reported | Subject | DMF position |
-|---|---|---|---|
-| DF-1 | high | First buyer of an unseeded vault captures a later deposit | Valid mechanism, bounded. It needs a vault that starts without a seed; not reachable on the live vaults as deployed |
-| DF-2 | medium | Zap venue can be pointed at the token being swapped in | Hardening, known since the 2026-11-28 review. The live zap is fixed to two routers with no owner, so the venue cannot be changed |
-| DF-3 | medium | `DeployZapOnly` did not check the dead-address seed that `DeployZapMainnet` requires | Valid, and a launch-process gap rather than a contract defect. Fixed with tests in PR #14 (`bb03160`) |
-| DF-4 | low | A launch runbook gap for a refused seed | New in the retest, concerns only a future launch, needs a runbook sentence rather than code |
+Neither finding that repeated is reachable on the three contracts as they stand on chain today. The one
+medium that was a real defect in our launch tooling is fixed, with tests. The new low finding concerns
+only a future launch and needs a sentence in the launch runbook rather than a code change.
 
-The retest repeated DF-1 and DF-2 because the deployed source cannot change, and dropped DF-3 because the
-fix landed. A third pass over the same source would repeat DF-1 and DF-2 again; it is worth running only
-after a change to the contracts or their deploy scripts.
+Three things a reader should hold onto:
 
-## The documents
+- The review read the source. It did not execute the test suite and did not read chain state. Everything
+  this document says about behaviour on chain is our work, not the reviewer's.
+- The contracts are immutable. Any code-level fix is a new deployment, a new seed and a fresh Certora
+  run. Nothing here is a patch to what is live.
+- A certified external audit remains a separate step that has not happened. Material prepared for such
+  an engagement stays in DMF's private repository.
 
-Each round is a directory holding the report exactly as received:
+## 2. Scope
 
-- `report.md` — the full written report
-- `findings.json` and `scan-manifest.json` — the machine-readable findings and the scan parameters
-- `scan-bundle.tar.gz` — the bundle the scanner produced
-- `SHA256SUMS` — the scanner's own hashes for the files above
+**In scope:** `dmfGOLD`, `dmfUSD` and `DmfZap` as deployed on Celo mainnet, their deploy scripts, and the
+guards those scripts rely on.
 
-DMF's triage of each round sits beside them. These are DMF's words, not the reviewer's: they record what
-was reproduced, what was accepted, and what was left open.
+**Out of scope:** the MiniPay mini-app, the web application, hosting, the Treasury and any off-chain
+component, and the USDT or XAUt0 issuers themselves. The contracts are immutable, so this is a record
+against a fixed source pin rather than a rolling review.
 
-- [2026-12-08 round](reports/2026-12-08-codex-security-unsigned/report.md), with
-  [triage of 2026-12-08](reports/triage-2026-12-08-codex-security.md)
-- [2026-12-10 retest](reports/2026-12-10-codex-security-unsigned/report.md), with
-  [triage of 2026-12-10](reports/triage-2026-12-10-codex-security.md)
+## 3. Findings
 
-## How to check that nothing was edited
+Severity words are the reviewer's own — high, medium and low, each with a stated confidence. Whether a
+finding is **reachable** is a separate question, and it is the one that matters for anyone using the live
+product. Each finding is marked with both.
 
-Each directory carries the scanner's `SHA256SUMS`. Compare it against the files here:
+| ID | Severity | Finding | Reachable on the live contracts? | Status |
+|---|---|---|---|---|
+| DF-1 | High | The first buyer of an unseeded vault can capture a later deposit | No. All three live contracts are seeded | Open by design. A deployment without a seed would need a code fix |
+| DF-2 | Medium | The zap's venue can be pointed at the token being swapped in | No. The live zap has no owner and a fixed two-router list | Closed for the live zap. Hardening for the next one |
+| DF-3 | Medium | The launch script `DeployZapOnly` does not check the dead-address seed that `DeployZapMainnet` requires | Not applicable to deployed code — a launch-time gap | Fixed in `bb03160`, with tests |
+| DF-4 | Low | A refused seed is not covered by the launch runbook | Launch-only | Open. Needs a runbook sentence, no code |
+
+### DF-1 — first buyer of an unseeded vault
+
+**What the reviewer says.** In a vault that starts with no seed deposit, the first buyer can take a share
+of a later, larger deposit by front-running the arithmetic. The report gives the captured amount.
+
+**What we verified.** The arithmetic reproduces exactly, and we wrote it as a test:
+`contracts/test/UnseededVaultCapture.t.sol`. On an unseeded vault the attacker gains **97,361 atoms** and
+the victim loses **97,629**. On the live shape, where the vault is seeded before it is offered, the same
+sequence is a **large loss for the attacker**.
+
+**Our position.** A valid mechanism, bounded in practice. The finding proves the arithmetic of an unseeded
+vault; it does not prove the live vaults are unseeded, and they are not. It matters for any future
+deployment that skips the seed, which is why it is recorded as a real finding rather than dismissed.
+
+### DF-2 — zap venue
+
+**What the reviewer says.** The zap lets the caller name a swap venue, and nothing stops that venue from
+being the token being swapped in, which can be turned into a loss.
+
+**What we verified.** On chain the zap's owner is the zero address, so the venue list cannot be changed at
+all. It holds exactly two routers. The mechanism was already known to us from the 2026-11-28 review, where
+it was dispositioned as hardening rather than a live vulnerability.
+
+**Our position.** Closed for the live zap by the renounce and the fixed list. Adopt the contract-level
+guard — refuse `venue == tokenIn` — in the next zap, not this one.
+
+### DF-3 — launch script guard
+
+**What the reviewer says.** `DeployZapOnly` does not check the dead-address balance the way
+`DeployZapMainnet` does, so a launcher could deploy without the seed the brief says the scripts enforce.
+
+**What we verified.** True by reading: `requireSeeded` existed only in the mainnet launcher, and no test
+covered `DeployZapOnly`.
+
+**What changed.** The check moved into `DeployGuards` and is called from every mainnet launcher, and
+`DeployZapOnly` is now tested at the launcher. That work landed in PR #14 (`bb03160`). The retest does not
+re-raise it and cites the fix as a control.
+
+### DF-4 — launch runbook
+
+**What the reviewer says.** New in the retest, low. If a seed is refused at launch, the runbook does not say
+what to do next.
+
+**Our position.** Accepted. This is a documentation gap on a path that exists only before a deployment, and
+it needs a sentence in the launch runbook rather than a code change.
+
+## 4. Verification record
+
+Everything in this section is DMF's own work, reproducible from the commands in our testing record. It is
+listed with its limits, because a proof that is quiet about what it does not cover is worse than no proof.
+
+| What | Result | Limit |
+|---|---|---|
+| Foundry suite | forge 1.5.1: **190 passed, 0 failed, 3 skipped**. CI's forge 1.10.1 prints four fewer because it counts five invariant suites once | The count moves with the toolchain version. A failure does not |
+| Stateful invariants | Five properties, at 512×128 and a heavy 1024×512 | Does not assert allocation fairness |
+| Fairness and views | 10 tests. A round trip does not profit; the views are fee-adjusted | Behavioural, not a proof |
+| Live fork and replay | The fork pins code hashes. Replay re-executes **86 calls over 22 blocks** and matches the resulting state to the chain | Opt-in via `CELO_LIVE_FORK=1`; the replay window is dated |
+| Certora, vault | **15 rules unsat**, each with a sat sanity witness. A sixteenth rule is not counted because its own sanity check fails | State bound 2^80; `feeCap` is an unlinked immutable |
+| Certora, zap | Three rules: only the owner curates, the reserve vault and zap cannot be listed, an unlisted venue reverts | The owner on chain is zero, so the list cannot change |
+| Certora, zap value flow | `keepsNothing`, `forwardsEveryShare` and `meetsTheCallersFloors` are **UNPROVEN** | The prover does not execute `VAULT.buy`. These must not be cited as proved |
+| Halmos | Two buy properties proved | Refund, round trip, burn and buy-mints returned no verdict — a budget result, not a disproof |
+| Slither | 27 High/Medium findings under `src/`, each dispositioned | Detector severity is not economic severity. None sits on a money path |
+| Semgrep and Gitleaks | 26 Semgrep hits triaged; Gitleaks over 314 commits found no key | A point in time |
+| Bytecode identity | The masked local sha256 equals the masked chain sha256 for all three contracts | Re-run after any source change. A change to the vault is a redeploy |
+
+## 5. What is still open
+
+| Item | State |
+|---|---|
+| DF-4: a runbook sentence for a refused seed | Not done. We accepted the finding; it is a documentation change |
+| The owner's recorded severity for DF-4, and its ledger line | Open |
+| The dmfUSD fee-cap test measures a run where the attacker loses | Open. A test and wording point; no effect on the live contracts |
+| A signed report, or even a PDF, from DayBreak | Not received, twice. DayBreak cannot sign, so this will not change |
+| A certified external audit by a named firm | Not done. This review is not one and does not stand in for one |
+| The health monitor — 28 read-only checks | Written and green, but nothing schedules it |
+
+## 6. Integrity of the published documents
+
+Both rounds are published verbatim beside this page, with the scanner's own hashes. To check that nothing
+was edited:
 
 ```console
 cd security/celo/reports/2026-12-10-codex-security-unsigned
 sha256sum -c SHA256SUMS
 ```
 
-Every file here was copied byte-for-byte from the private repository. The copies were verified with
-`sha256` against their originals on 2026-12-10, and the hashes match the `SHA256SUMS` the scanner
-produced.
+Repeat it in the 2026-12-08 directory. Every file was copied byte-for-byte from the private repository, and
+the copies were verified against their originals on 2026-12-10.
 
-## What is not published here
+- [2026-12-08 report](reports/2026-12-08-codex-security-unsigned/report.md), with
+  [DMF's triage](reports/triage-2026-12-08-codex-security.md)
+- [2026-12-10 retest](reports/2026-12-10-codex-security-unsigned/report.md), with
+  [DMF's triage](reports/triage-2026-12-10-codex-security.md)
 
-- Any signed audit report, because none exists.
-- The material prepared for a certified engagement, and the internal remediation ledger. Those stay in
-  DMF's private repository.
-- The zap fee-recipient material, which is deliberately kept out of public documents.
+The raw material is deliberately left exactly as received — full reports, machine-readable findings, the
+scan bundles and both triages — so that this document can be checked against the originals rather than
+believed.
 
-For the rest of the verification record — Certora rules, invariant testing, the live-fork and replay
-runs — see [Security and Assurance](../security-and-assurance.md).
+For the rest of the verification record — Certora, invariants, the live-fork and replay runs — see
+[Security and Assurance](../security-and-assurance.md).
+
+## 7. What this document is not
+
+It is not an audit, and it does not claim a clean bill of health. It records an unsigned, automated source
+review, what we could and could not verify ourselves, and the findings that remain open or bounded. Where a
+claim would need a signature to be worth more, it is marked as what it is.
